@@ -24,6 +24,7 @@ const ACCORDION_ITEMS = [
         expanded: true,
         text: "We design and deploy AI applications that turn data into real-world decisions, from intelligent automation to predictive analytics tailored to your business.",
         tags: ["Machine Learning", "Automation", "Predictive Analytics"],
+        href: undefined as string | undefined,
     },
     {
         id: "Sec5H72",
@@ -33,6 +34,7 @@ const ACCORDION_ITEMS = [
         expanded: false,
         text: "We craft fast, secure, and scalable websites and web platforms that make your business feel premium and established from day one.",
         tags: ["Full-Stack Dev", "API Integration", "Performance Optimization"],
+        href: "/services/web-development",
     },
     {
         id: "Sec5H73",
@@ -42,6 +44,7 @@ const ACCORDION_ITEMS = [
         expanded: false,
         text: "Native and cross-platform mobile apps built for growth. We architect clean, secure, and high-performance experiences your users will love.",
         tags: ["iOS & Android", "Cross-Platform", "Cloud Architecture"],
+        href: "/services/mobile-app-development",
     },
     {
         id: "Sec5H74",
@@ -51,6 +54,37 @@ const ACCORDION_ITEMS = [
         expanded: false,
         text: "Launching is just the start. We provide the data-driven insights and MLOps support needed to scale your models and keep them performing.",
         tags: ["MLOps", "Model Deployment", "Data Strategy"],
+        href: "/services/machine-learning",
+    },
+    {
+        id: "Sec5H75",
+        headingId: "headingSec5H75",
+        num: "05",
+        title: "Cloud Services & Azure, AWS, GCP",
+        expanded: false,
+        text: "We architect, migrate, and manage cloud infrastructure on Microsoft Azure, AWS, and Google Cloud — built for reliability, cost efficiency, and long-term growth.",
+        tags: ["Azure", "AWS", "Google Cloud"],
+        href: "/services/cloud-services",
+    },
+    {
+        id: "Sec5H76",
+        headingId: "headingSec5H76",
+        num: "06",
+        title: ".NET Application Migration",
+        expanded: false,
+        text: "We modernize legacy .NET applications — upgrading outdated frameworks, migrating to .NET 8+, and re-architecting for the cloud — without disrupting the business.",
+        tags: [".NET Migration", "Legacy Modernization", "Enterprise Software"],
+        href: "/services/dotnet-migration",
+    },
+    {
+        id: "Sec5H77",
+        headingId: "headingSec5H77",
+        num: "07",
+        title: "Automation & QA Testing",
+        expanded: false,
+        text: "We build automated testing pipelines and QA processes that catch issues before your customers do, cutting release cycles without sacrificing quality.",
+        tags: ["Test Automation", "CI/CD", "Quality Assurance"],
+        href: "/services/automation-testing",
     },
 ];
 
@@ -141,6 +175,12 @@ export default function Section5() {
                                                     <span key={tag} className="sec-5-home-7__tag">{tag}</span>
                                                 ))}
                                             </div>
+                                            {item.href ? (
+                                                <Link to={item.href} className="d-inline-flex align-items-center gap-2 mt-4 fw-600">
+                                                    Learn more
+                                                    {EYEBROW_ARROW_SVG}
+                                                </Link>
+                                            ) : null}
                                         </div>
                                     </div>
                                 </div>

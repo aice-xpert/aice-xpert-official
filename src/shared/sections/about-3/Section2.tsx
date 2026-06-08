@@ -163,12 +163,12 @@ export default function Section2() {
                         <div className="d-flex flex-md-row flex-column gap-md-5 gap-3 align-items-md-end justify-content-md-between">
                             <div>
                                 <h6 className="fw-600">
-                                    <Link to="tel:+1234567890" className="text-decoration-none">
-                                        +1 234 567 890
-                                    </Link>
+                                    <a href="tel:+447769108567" className="text-decoration-none">
+                                        +44 7769 108567
+                                    </a>
                                 </h6>
                                 <h4 className="mb-0 fw-medium text-decoration-underline">
-                                    <Link to="mailto:hello@aicexpert.com">hello@aicexpert.com</Link>
+                                    <a href="mailto:info@aicexpert.com">info@aicexpert.com</a>
                                 </h4>
                             </div>
                             <h6 className="fw-600">

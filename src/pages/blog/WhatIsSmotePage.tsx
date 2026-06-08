@@ -129,7 +129,7 @@ export default function WhatIsSmotePage() {
                 </p>
 
                 <h2 className="fw-600 mt-5 mb-3">A Quick Look in Code</h2>
-                <div className="border-100 rounded-2 bg-neutral-950 p-4 mb-4">
+                <div className="border-100 rounded-2 bg-neutral-950 changeless p-4 mb-4">
                     <pre className="mb-0 fz-font-md" style={{ color: "#f2f2f2", whiteSpace: "pre-wrap" }}>
 {`from imblearn.over_sampling import SMOTE
 

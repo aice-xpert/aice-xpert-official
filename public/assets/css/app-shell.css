@@ -1,8 +1,23 @@
 /* ============================================================
    App shell — site-wide additions on top of main.css.
-   Preloader (first load splash) + WhatsApp floating button.
-   Loaded globally; both are mounted once, outside any single page.
+   Preloader (first load splash) + WhatsApp floating button +
+   brand logo shadow. Loaded globally.
    ============================================================ */
+
+/* ---------- Brand logo — very light drop shadow, theme-aware ---------- */
+
+.brand-logo-shadow {
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.1));
+    transition: filter 0.3s ease;
+}
+
+[data-bs-theme="dark"] .brand-logo-shadow.invert-0 {
+    filter: invert(0) drop-shadow(0 2px 6px rgba(255, 255, 255, 0.16)) !important;
+}
+
+[data-bs-theme="dark"] .brand-logo-shadow:not(.invert-0) {
+    filter: drop-shadow(0 2px 6px rgba(255, 255, 255, 0.16));
+}
 
 .app-preloader {
     position: fixed;

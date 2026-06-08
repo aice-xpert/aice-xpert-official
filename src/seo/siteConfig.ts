@@ -28,6 +28,14 @@ export const CANONICAL_PATHS = [
   "/blog/data-augmentation-for-machine-learning",
   "/blog/synthetic-data-generation-using-ai",
   "/blog/gans-for-data-augmentation",
+  "/blog/cloud-migrations-guide",
+  "/blog/web-system-upgrades",
+  "/services/web-development",
+  "/services/mobile-app-development",
+  "/services/cloud-services",
+  "/services/dotnet-migration",
+  "/services/automation-testing",
+  "/services/machine-learning",
 ] as const;
 
 export function isCanonicalPath(pathname: string): boolean {

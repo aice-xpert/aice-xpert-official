@@ -17,28 +17,32 @@ const ALL_INSIGHTS_ARROW_SVG = (
 
 const INSIGHTS = [
     {
-        img: "/assets/imgs/pages/home-7/insight-1-retro.webp",
-        title: "Why Scalability Is the True Metric of Production AI",
-        author: "Olivia",
-        date: "July 3, 2026",
+        href: "/blog/understanding-class-imbalance-machine-learning",
+        img: "https://images.pexels.com/photos/6077861/pexels-photo-6077861.jpeg?cs=srgb&dl=pexels-ekaterina-bolovtsova-6077861.jpg&fm=jpg&w=800",
+        title: "Understanding Class Imbalance in Machine Learning",
+        author: "AICE XPERT Team",
+        date: "August 6, 2026",
     },
     {
-        img: "/assets/imgs/pages/home-7/insight-2-office.webp",
-        title: "Scalable Architecture: Building Systems That Grow with Your Business",
-        author: "Daniel",
-        date: "July 8, 2026",
+        href: "/blog/what-is-smote-and-why-it-matters",
+        img: "https://images.pexels.com/photos/17483874/pexels-photo-17483874.png?cs=srgb&dl=pexels-googledeepmind-17483874.jpg&fm=jpg&w=800",
+        title: "What Is SMOTE and Why Does It Matter?",
+        author: "AICE XPERT Team",
+        date: "August 6, 2026",
     },
     {
-        img: "/assets/imgs/pages/home-7/insight-3-fabric.webp",
-        title: "Cloud Migration: A Practical Roadmap for Growing Businesses",
-        author: "Emma",
-        date: "July 12, 2026",
+        href: "/blog/web-system-upgrades",
+        img: "https://images.pexels.com/photos/34804003/pexels-photo-34804003.jpeg?cs=srgb&dl=pexels-dkomov-34804003.jpg&fm=jpg&w=800",
+        title: "Web System Upgrades: When and How to Modernize",
+        author: "AICE XPERT Team",
+        date: "August 6, 2026",
     },
     {
-        img: "/assets/imgs/pages/home-7/insight-4-conference.webp",
-        title: "Mobile App Development: Choosing Native vs. Cross-Platform",
-        author: "Lucas",
-        date: "July 17, 2026",
+        href: "/blog/cloud-migrations-guide",
+        img: "https://images.pexels.com/photos/4508751/pexels-photo-4508751.jpeg?cs=srgb&dl=pexels-brett-sayles-4508751.jpg&fm=jpg&w=800",
+        title: "Cloud Migration: A Practical Guide",
+        author: "AICE XPERT Team",
+        date: "August 6, 2026",
     },
 ];
 
@@ -76,22 +80,22 @@ export default function Section10() {
                         <div key={i} className="col-lg-3 col-md-6 col-12">
                             <div className="blog-card mb-30" data-category="">
                                 <div className="blog-card__thumb hover-effect-1">
-                                    <Link to="/blog-details" className="blog-card__img-link">
+                                    <Link to={insight.href} className="blog-card__img-link">
                                         <img
                                             src={insight.img}
                                             className="blog-card__img22"
-                                            alt="AICE XPERT"
+                                            alt={insight.title}
                                             width={400}
                                             height={280} loading="lazy" />
                                     </Link>
                                 </div>
                                 <div className="blog-card__content">
                                     <h2 className="h6 blog-card__title">
-                                        <Link to="/blog-details" className="blog-card__title-link">{insight.title}</Link>
+                                        <Link to={insight.href} className="blog-card__title-link">{insight.title}</Link>
                                     </h2>
                                     <p className="blog-card__meta">
                                         <span className="blog-card__meta-text">By </span>
-                                        <Link to="/team-details" className="blog-card__author">{insight.author}</Link>
+                                        <Link to="/team" className="blog-card__author">{insight.author}</Link>
                                         <span className="blog-card__meta-text"> – {insight.date}</span>
                                     </p>
                                 </div>

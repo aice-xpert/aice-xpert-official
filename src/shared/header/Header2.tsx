@@ -31,7 +31,7 @@ export default function Header2({ onOpenSearch, onToggleSidebar, onOpenHamburger
             <div className="col-xl-2 col-6">
               <div className="at-header-logo">
                 <Link to="/" className="text-decoration-none d-inline-flex align-items-center">
-                  <img width={186} height={40} className="invert-0" src="/assets/imgs/template/logo/aice-logo.png" alt="Aice Xpert" style={{ width: "auto", height: "auto" }} />
+                  <img width={186} height={40} className="invert-0 brand-logo-shadow" src="/assets/imgs/template/logo/aice-logo.png" alt="Aice Xpert" style={{ width: "auto", height: "auto" }} />
                 </Link>
               </div>
             </div>

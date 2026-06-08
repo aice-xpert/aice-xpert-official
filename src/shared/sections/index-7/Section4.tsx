@@ -28,10 +28,11 @@ export default function Section4() {
                         <div className="sec-4-home-7__frame overflow-hidden mt-4 at-hover-parallax" data-parallax-strength="18" data-parallax-scale="1.05">
                             <img
                                 className="sec-4-home-7__img fix anim-zoomin"
-                                src="/assets/imgs/pages/home-7/sec-4-helmet.webp"
-                                alt="AICE XPERT"
+                                src="https://images.pexels.com/photos/35184837/pexels-photo-35184837.jpeg?cs=srgb&dl=pexels-masudgaanwala-35184837.jpg&fm=jpg&w=800"
+                                alt="AICE XPERT engineer working on a laptop in the office"
                                 width={377}
                                 height={471}
+                                style={{ objectFit: "cover" }}
                                 loading="lazy"
                                 decoding="async"
                             />
@@ -64,11 +65,11 @@ export default function Section4() {
                                             <p className="mb-2">IT Services &amp; Consulting<br /> Available Worldwide, Remote &amp; On-site</p>
                                             <p className="mb-2">
                                                 Phone:{" "}
-                                                <a href="tel:+1234567890" className="sec-4-home-7__loc-strong">+1 234 567 890</a>
+                                                <a href="tel:+447769108567" className="sec-4-home-7__loc-strong">+44 7769 108567</a>
                                             </p>
                                             <p className="mb-0">
                                                 Email:{" "}
-                                                <a href="mailto:hello@aicexpert.com" className="sec-4-home-7__loc-strong">hello@aicexpert.com</a>
+                                                <a href="mailto:info@aicexpert.com" className="sec-4-home-7__loc-strong">info@aicexpert.com</a>
                                             </p>
                                         </div>
                                     </div>
@@ -80,11 +81,11 @@ export default function Section4() {
                                     <p className="mb-2">Mon - Sat, 9am - 5pm</p>
                                     <p className="mb-2">
                                         Phone:{" "}
-                                        <a href="tel:+1234567891" className="sec-4-home-7__loc-strong">+1 234 567 891</a>
+                                        <a href="tel:+447769108567" className="sec-4-home-7__loc-strong">+44 7769 108567</a>
                                     </p>
                                     <p className="mb-0">
                                         Email:{" "}
-                                        <a href="mailto:sales@aicexpert.com" className="sec-4-home-7__loc-strong">sales@aicexpert.com</a>
+                                        <a href="mailto:info@aicexpert.com" className="sec-4-home-7__loc-strong">info@aicexpert.com</a>
                                     </p>
                                 </div>
                             </div>

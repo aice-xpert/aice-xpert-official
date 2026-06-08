@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import RevealText from "@/shared/effects/RevealText";
 
 // Home 5 Section 7 - Testimonials
@@ -84,7 +83,7 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
                 <div className="sec-2-home-5__avatar-sm">
                     <img
                         src={item.avatar}
-                        alt="orisa"
+                        alt={item.name}
                         width={65}
                         height={65}
                         className="img-cover" loading="lazy" />
@@ -124,7 +123,7 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
                             <div className="sec-2-home-5__avatar-sm">
                                 <img
                                     src={item.avatar}
-                                    alt="orisa"
+                                    alt={item.name}
                                     width={65}
                                     height={65}
                                     className="img-cover" loading="lazy" />
@@ -176,10 +175,10 @@ export default function Section7() {
                             </h6>
                             <div>
                                 <h6 className="fw-600">
-                                    <Link to="tel:+2125557398">+212-555-7398</Link>
+                                    <a href="tel:+447769108567">+44 7769 108567</a>
                                 </h6>
                                 <h6 className="fw-600">
-                                    <Link to="mailto:hello@orisa.com">hello@orisa.com</Link>
+                                    <a href="mailto:info@aicexpert.com">info@aicexpert.com</a>
                                 </h6>
                             </div>
                         </div>
@@ -204,7 +203,7 @@ export default function Section7() {
                                     <div className="anim-zoomin">
                                         <img
                                             src="/assets/imgs/pages/img-112.webp"
-                                            alt="orisa"
+                                            alt="AICE XPERT team member"
                                             width={450}
                                             height={500}
                                             className="img-cover" loading="lazy" />

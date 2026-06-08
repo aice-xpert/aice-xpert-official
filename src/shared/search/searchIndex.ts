@@ -36,6 +36,42 @@ export const SEARCH_INDEX: SearchEntry[] = [
     ],
   },
   {
+    title: "Web Development",
+    description: "Custom web applications built with React, Next.js, and Node.js.",
+    url: "/services/web-development",
+    keywords: ["web development", "react", "next.js", "node.js", "website"],
+  },
+  {
+    title: "Mobile App Development",
+    description: "Native and cross-platform iOS/Android apps with React Native and Flutter.",
+    url: "/services/mobile-app-development",
+    keywords: ["mobile app", "ios", "android", "react native", "flutter"],
+  },
+  {
+    title: "Cloud Services & Azure, AWS, GCP",
+    description: "Cloud architecture, migration, and management on Azure, AWS, and Google Cloud.",
+    url: "/services/cloud-services",
+    keywords: ["cloud", "azure", "aws", "gcp", "google cloud", "migration", "devops"],
+  },
+  {
+    title: ".NET Application Migration",
+    description: "Modernizing legacy .NET applications and migrating them to .NET 8+ and the cloud.",
+    url: "/services/dotnet-migration",
+    keywords: [".net", "dotnet", "migration", "legacy", "modernization", "c#"],
+  },
+  {
+    title: "Automation & QA Testing",
+    description: "Automated testing pipelines and QA processes built into CI/CD.",
+    url: "/services/automation-testing",
+    keywords: ["automation", "testing", "qa", "quality assurance", "ci/cd"],
+  },
+  {
+    title: "Machine Learning",
+    description: "Machine learning model development, MLOps, and production deployment.",
+    url: "/services/machine-learning",
+    keywords: ["machine learning", "ml", "mlops", "python", "tensorflow", "pytorch", "ai", "data science"],
+  },
+  {
     title: "Portfolio",
     description: "Selected work and case studies from our team.",
     url: "/portfolio-1",

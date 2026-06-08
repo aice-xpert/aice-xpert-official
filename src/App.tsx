@@ -9,6 +9,14 @@ import HybridSamplingTechniquesPage from "@/pages/blog/HybridSamplingTechniquesP
 import DataAugmentationPage from "@/pages/blog/DataAugmentationPage";
 import SyntheticDataGenerationPage from "@/pages/blog/SyntheticDataGenerationPage";
 import GansForDataAugmentationPage from "@/pages/blog/GansForDataAugmentationPage";
+import CloudMigrationsGuidePage from "@/pages/blog/CloudMigrationsGuidePage";
+import WebSystemUpgradesPage from "@/pages/blog/WebSystemUpgradesPage";
+import WebDevelopmentPage from "@/pages/services/WebDevelopmentPage";
+import MobileAppDevelopmentPage from "@/pages/services/MobileAppDevelopmentPage";
+import CloudServicesPage from "@/pages/services/CloudServicesPage";
+import DotNetMigrationPage from "@/pages/services/DotNetMigrationPage";
+import AutomationTestingPage from "@/pages/services/AutomationTestingPage";
+import MachineLearningPage from "@/pages/services/MachineLearningPage";
 import About1Page from "@/pages/About1Page";
 import About2Page from "@/pages/About2Page";
 import About3Page from "@/pages/About3Page";
@@ -111,6 +119,14 @@ export default function App() {
         <Route path="/blog/data-augmentation-for-machine-learning" element={<DataAugmentationPage />} />
         <Route path="/blog/synthetic-data-generation-using-ai" element={<SyntheticDataGenerationPage />} />
         <Route path="/blog/gans-for-data-augmentation" element={<GansForDataAugmentationPage />} />
+        <Route path="/blog/cloud-migrations-guide" element={<CloudMigrationsGuidePage />} />
+        <Route path="/blog/web-system-upgrades" element={<WebSystemUpgradesPage />} />
+        <Route path="/services/web-development" element={<WebDevelopmentPage />} />
+        <Route path="/services/mobile-app-development" element={<MobileAppDevelopmentPage />} />
+        <Route path="/services/cloud-services" element={<CloudServicesPage />} />
+        <Route path="/services/dotnet-migration" element={<DotNetMigrationPage />} />
+        <Route path="/services/automation-testing" element={<AutomationTestingPage />} />
+        <Route path="/services/machine-learning" element={<MachineLearningPage />} />
         <Route path="/careers" element={<CareersPage />} />
         <Route path="/coming-soon" element={<ComingSoonPage />} />
         <Route path="/contact-1" element={<Contact1Page />} />

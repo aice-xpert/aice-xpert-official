@@ -1,5 +1,4 @@
-// TODO: replace with the real business WhatsApp number (country code + number, no "+" or spaces).
-const WHATSAPP_NUMBER = "1234567890";
+const WHATSAPP_NUMBER = "447769108567";
 const WHATSAPP_MESSAGE = "Hi AICE XPERT, I'd like a free consultation.";
 
 const WHATSAPP_SVG = (

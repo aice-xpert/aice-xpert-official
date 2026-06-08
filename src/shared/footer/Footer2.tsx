@@ -46,14 +46,18 @@ const Footer2 = forwardRef<HTMLElement, Record<string, never>>(function Footer2(
               <div className="d-flex flex-wrap align-items-start gap-5">
                 <div className="at-header-logo">
                   <Link to="/" className="text-decoration-none d-inline-flex align-items-center">
-                    <img src="/assets/imgs/template/logo/aice-logo.png" alt="Aice Xpert" width={186} height={40} className="invert-0" style={{ width: "auto", height: "auto" }} />
+                    <img src="/assets/imgs/template/logo/aice-logo-white.png" alt="Aice Xpert" width={186} height={40} className="invert-0 brand-logo-shadow" style={{ width: "auto", height: "auto" }} />
                   </Link>
                 </div>
                 <div className="d-flex flex-column gap-3">
-                  <h6 className="text-white mb-2 fw-medium">+1 234 567 890</h6>
+                  <h6 className="text-white mb-2 fw-medium">
+                    <a href="tel:+447769108567" className="text-white text-decoration-none">
+                      +44 7769 108567
+                    </a>
+                  </h6>
                   <h6 className="text-white mb-2">
-                    <a href="mailto:hello@aicexpert.com" className="text-white text-decoration-none">
-                      hello@aicexpert.com
+                    <a href="mailto:info@aicexpert.com" className="text-white text-decoration-none">
+                      info@aicexpert.com
                     </a>
                   </h6>
                   <h6 className="text-white mb-0">
@@ -104,11 +108,14 @@ const Footer2 = forwardRef<HTMLElement, Record<string, never>>(function Footer2(
                   <a href="#" onClick={(e) => e.preventDefault()}>
                     Facebook {SOCIAL_ARROW}
                   </a>
-                  <a href="#" onClick={(e) => e.preventDefault()}>
+                  <a href="https://www.linkedin.com/company/aice-xpert/" target="_blank" rel="noopener noreferrer">
                     Linkedin {SOCIAL_ARROW}
                   </a>
-                  <a href="#" onClick={(e) => e.preventDefault()}>
+                  <a href="https://github.com/aice-xpert" target="_blank" rel="noopener noreferrer">
                     GitHub {SOCIAL_ARROW}
+                  </a>
+                  <a href="https://www.instagram.com/aice.xpert/" target="_blank" rel="noopener noreferrer">
+                    Instagram {SOCIAL_ARROW}
                   </a>
                 </div>
               </div>

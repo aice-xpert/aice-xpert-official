@@ -16,9 +16,9 @@ export default function Section1({
             AICE XPERT<sup>®</sup>
         </>
     ),
-    email = "hello@aicexpert.com",
-    phone = "+1 234 567 890",
-    phoneHref = "+1234567890",
+    email = "info@aicexpert.com",
+    phone = "+44 7769 108567",
+    phoneHref = "+447769108567",
     bannerAlt = "The AICE XPERT team at work",
 }: Props) {
     return (

@@ -56,12 +56,12 @@ export default function Section4() {
                             We wil answer to you shortly! Meet our Support team
                         </p>
                         <h5 className="mt-40">
-                            <a href="mailto:hello@orisa.com">
-                                hello@orisa.com
+                            <a href="mailto:info@aicexpert.com">
+                                info@aicexpert.com
                             </a>
                         </h5>
                         <h6>
-                            <a href="tel:+2125557398">(212) 555-7398</a>
+                            <a href="tel:+447769108567">+44 7769 108567</a>
                         </h6>
                     </div>
                 </div>

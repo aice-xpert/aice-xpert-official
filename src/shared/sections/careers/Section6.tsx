@@ -24,7 +24,7 @@ const OPEN_ROLES = [
 export default function Section6() {
     return (
         <section id="apply" className="sec-6-careers overflow-hidden">
-            <div className="bg-neutral-950 pt-100 pb-90">
+            <div className="bg-neutral-950 changeless pt-100 pb-90">
                 <div className="container">
                     <div className="text-center at_fade_anim" data-delay="0.1">
                         <h2 className="footer-7__word fw-900 mb-0 text-scale-anim" aria-hidden="true">
@@ -52,7 +52,7 @@ export default function Section6() {
                     <div className="col-lg-6 text-lg-end">
                         <p className="fz-font-lg neutral-500 mb-0">
                             Prefer email? Write to us directly at{" "}
-                            <a href="mailto:hello@aicexpert.com">hello@aicexpert.com</a>
+                            <a href="mailto:info@aicexpert.com">info@aicexpert.com</a>
                         </p>
                     </div>
                 </div>

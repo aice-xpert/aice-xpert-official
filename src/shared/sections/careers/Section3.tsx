@@ -64,7 +64,7 @@ function mailtoFor(role: string) {
     const body = encodeURIComponent(
         `Hi Aice Xpert team,\n\nI'd like to apply for the ${role} position.\n\nName:\nLinkedIn / Portfolio:\nWhy I'm a fit:\n`,
     );
-    return `mailto:hello@aicexpert.com?subject=${subject}&body=${body}`;
+    return `mailto:info@aicexpert.com?subject=${subject}&body=${body}`;
 }
 
 export default function Section3() {
@@ -89,7 +89,7 @@ export default function Section3() {
                     </div>
                     <div className="col-lg-5 text-lg-end">
                         <p className="fz-font-lg neutral-500 mb-0">
-                            Don&apos;t see a role that fits? <a href="mailto:hello@aicexpert.com?subject=General%20Application">Reach out anyway</a> —
+                            Don&apos;t see a role that fits? <a href="mailto:info@aicexpert.com?subject=General%20Application">Reach out anyway</a> —
                             we&apos;re always glad to meet good people.
                         </p>
                     </div>
