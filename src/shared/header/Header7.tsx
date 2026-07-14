@@ -1,7 +1,12 @@
 import { Link } from "react-router-dom";
 import MainMenu from "@/shared/MainMenu";
 import ThemeSwitcher from "@/shared/ThemeSwitcher";
-export default function Header7() {
+
+interface Header7Props {
+  onOpenHamburgerMenu?: () => void;
+}
+
+export default function Header7({ onOpenHamburgerMenu }: Header7Props) {
   return (
     <>
       <header className="header-7">
@@ -10,15 +15,14 @@ export default function Header7() {
             <div className="row align-items-center">
               <div className="col-xl-2 col-6">
                 <div className="at-header-logo">
-                  <Link to="/" className="d-inline-flex align-items-center gap-2 text-decoration-none">
+                  <Link to="/" className="d-inline-flex align-items-center text-decoration-none">
                     <img
-                      width={49}
-                      height={54}
+                      width={186}
+                      height={40}
                       className="invert-0"
-                      src="/assets/imgs/template/logo/favicon-dark.svg"
-                      alt="AICE XPERT"
+                      src="/assets/imgs/template/logo/aice-logo.png"
+                      alt="Aice Xpert"
                       style={{ width: "auto", height: "auto" }} loading="lazy" />
-                    <h6 className="fw-700 fz-24 text-white mb-0">AICE XPERT</h6>
                   </Link>
                 </div>
               </div>
@@ -59,7 +63,13 @@ export default function Header7() {
           </div>
         </div>
 
-        <button id="header-sticky" className="hamburger-open-btn hamburger-sticky-menu" type="button" aria-label="Menu">
+        <button
+          id="header-sticky"
+          className="hamburger-open-btn hamburger-sticky-menu"
+          type="button"
+          aria-label="Menu"
+          onClick={onOpenHamburgerMenu}
+        >
           <span>MENU</span>
           <span className="icon">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">

@@ -103,9 +103,8 @@ export default function SideBar({ open, hamburgerOpen, onClose }: SideBarProps) 
         <div className={`at-offcanvas ${open ? "opened" : ""}`}>
           <div className="at-offcanvas-top d-flex align-items-center justify-content-between">
             <div className="at-offcanvas-logo">
-              <Link to="/" className="text-decoration-none d-inline-flex align-items-center gap-2">
-                <img data-width="30" src="/assets/imgs/template/logo/favicon.svg" alt="AICE XPERT" width={30} height={30} />
-                <h6 className="fw-700 fz-24 mb-0">AICE XPERT</h6>
+              <Link to="/" className="text-decoration-none d-inline-flex align-items-center">
+                <img src="/assets/imgs/template/logo/aice-logo.png" alt="Aice Xpert" width={186} height={40} style={{ width: "auto", height: "auto" }} />
               </Link>
             </div>
             <div className="at-offcanvas-close-btn">
@@ -171,16 +170,14 @@ export default function SideBar({ open, hamburgerOpen, onClose }: SideBarProps) 
         <div className="at-offcanvas-2-wrapper offcanvas-menu sidebar-left">
           <div className="at-offcanvas-2-left">
             <div className="at-header-logo d-flex justify-content-between align-items-center mb-50">
-              <Link to="/" className="text-decoration-none d-inline-flex align-items-center gap-2">
+              <Link to="/" className="text-decoration-none d-inline-flex align-items-center">
                 <img
-                  className="dark-mode-invert"
-                  data-width="30"
-                  src="/assets/imgs/template/logo/favicon.svg"
-                  alt="AICE XPERT"
-                  width={30}
-                  height={30}
+                  src="/assets/imgs/template/logo/aice-logo.png"
+                  alt="Aice Xpert"
+                  width={186}
+                  height={40}
+                  style={{ width: "auto", height: "auto" }}
                 />
-                <h6 className="fw-700 fz-24 mb-0">AICE XPERT</h6>
               </Link>
               <span className="hamburger-close-btn close-sidebar" role="button" tabIndex={0} aria-label="Close" onClick={onClose}>
                 <CloseIconSvg />

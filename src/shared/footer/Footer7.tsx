@@ -5,6 +5,7 @@ const NAV_LINKS = [
     { label: "Home", href: "/index-7", delay: "0.1" },
     { label: "About", href: "/about-3", delay: "0.2" },
     { label: "Works", href: "/portfolio-1", delay: "0.3" },
+    { label: "Careers", href: "/careers", delay: "0.35" },
     { label: "Blog", href: "/archive-1", delay: "0.4" },
     { label: "Contact", href: "/contact-2", delay: "0.5" },
 ];

@@ -8,6 +8,7 @@ import Archive2Page from "@/pages/Archive2Page";
 import Archive3Page from "@/pages/Archive3Page";
 import Archive4Page from "@/pages/Archive4Page";
 import BlogDetailsPage from "@/pages/BlogDetailsPage";
+import CareersPage from "@/pages/CareersPage";
 import ComingSoonPage from "@/pages/ComingSoonPage";
 import Contact1Page from "@/pages/Contact1Page";
 import Contact2Page from "@/pages/Contact2Page";
@@ -89,6 +90,7 @@ export default function App() {
         <Route path="/archive-3" element={<Archive3Page />} />
         <Route path="/archive-4" element={<Archive4Page />} />
         <Route path="/blog-details" element={<BlogDetailsPage />} />
+        <Route path="/careers" element={<CareersPage />} />
         <Route path="/coming-soon" element={<ComingSoonPage />} />
         <Route path="/contact-1" element={<Contact1Page />} />
         <Route path="/contact-2" element={<Contact2Page />} />

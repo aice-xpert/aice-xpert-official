@@ -8,6 +8,8 @@ type ScrollSmootherInstance = {
     config?: { speed?: unknown; lag?: unknown; effectsPadding?: number; refresh?: boolean },
   ) => unknown;
   refresh?: (safe?: boolean) => void;
+  paused?: (value?: boolean) => boolean | ScrollSmootherInstance;
+  scrollTop?: (value?: number) => number | ScrollSmootherInstance;
 };
 type TimelineInstance = { kill?: () => void };
 
@@ -22,7 +24,7 @@ export default function SmoothScrollEffect() {
   const scrollSmootherRef = useRef<ScrollSmootherInstance | null>(null);
   const footerTimelineRef = useRef<TimelineInstance | null>(null);
   const resizeObserverRef = useRef<ResizeObserver | null>(null);
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   // One-time init of ScrollSmoother + footer reveal.
   useEffect(() => {
@@ -126,6 +128,26 @@ export default function SmoothScrollEffect() {
     let cancelled = false;
     let attempts = 0;
 
+    // React Router swaps <Outlet> content without a browser navigation, so neither the
+    // window nor ScrollSmoother's transformed content reset position on their own — land
+    // on the hash target if one was requested, otherwise jump back to the top of the page.
+    const resetScroll = () => {
+      if (cancelled) return;
+      const smoother = scrollSmootherRef.current;
+      const target = hash ? document.getElementById(hash.slice(1)) : null;
+      const y = target ? target.getBoundingClientRect().top + window.scrollY : 0;
+      if (smoother?.scrollTop) {
+        smoother.scrollTop(y);
+      } else if (target) {
+        target.scrollIntoView();
+      } else {
+        window.scrollTo(0, y);
+      }
+    };
+
+    // Safety net in case ScrollSmoother never becomes ready below.
+    if (!hash) window.scrollTo(0, 0);
+
     const apply = () => {
       if (cancelled) return;
       const smoother = scrollSmootherRef.current;
@@ -138,16 +160,30 @@ export default function SmoothScrollEffect() {
           "#smooth-content [data-speed], #smooth-content [data-lag]",
         ),
       );
-      if (els.length === 0) return;
-      smoother.effects(els, { refresh: false });
+      if (els.length > 0) {
+        smoother.effects(els, { refresh: false });
+      }
       smoother.refresh?.(true);
+
+      // ScrollTrigger's own refresh/pin recalculation keeps nudging the scroll position for
+      // a few frames after refresh() returns (pin-spacer heights settling, etc.), so a single
+      // reset loses that race. Reassert on every frame for a short window instead — this is
+      // the only way that's proven reliable against ScrollSmoother + ScrollTrigger's own
+      // scroll adjustments during a route change.
+      let settleFrames = 0;
+      const settle = () => {
+        if (cancelled) return;
+        resetScroll();
+        if (settleFrames++ < 20) requestAnimationFrame(settle);
+      };
+      settle();
     };
 
     requestAnimationFrame(apply);
     return () => {
       cancelled = true;
     };
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return null;
 }

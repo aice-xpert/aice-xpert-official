@@ -30,9 +30,8 @@ export default function Header2({ onOpenSearch, onToggleSidebar, onOpenHamburger
           <div className="row align-items-center">
             <div className="col-xl-2 col-6">
               <div className="at-header-logo">
-                <Link to="/" className="text-decoration-none d-inline-flex align-items-center gap-2">
-                  <img width={30} height={30} src="/assets/imgs/template/logo/favicon.svg" alt="AICE XPERT" />
-                  <h6 className="fw-700 fz-24 mb-0">AICE XPERT</h6>
+                <Link to="/" className="text-decoration-none d-inline-flex align-items-center">
+                  <img width={186} height={40} src="/assets/imgs/template/logo/aice-logo.png" alt="Aice Xpert" style={{ width: "auto", height: "auto" }} />
                 </Link>
               </div>
             </div>
