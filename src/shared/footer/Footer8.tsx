@@ -158,7 +158,7 @@ export default function Footer8() {
                         <div className="col-xxl-3 col-lg-4 col-md-6 ms-xxl-auto">
                             <div className="footer-8__newsletter">
                                 <p className="footer-8__newsletter-title mb-3">
-                                    Sign up for<br />our monthly newsletter
+                                    Sign up for<br /> our monthly newsletter
                                 </p>
                                 <form className="footer-8__form at_fade_anim" action="#" method="post">
                                     <label className="visually-hidden" htmlFor="footer8Email">
@@ -216,10 +216,10 @@ export default function Footer8() {
                         <span className="footer-8__copy">Orisa &copy; 2026</span>
                         <ul className="footer-8__policies list-unstyled d-flex flex-wrap gap-3 mb-0">
                             <li>
-                                <Link to="#">Privacy Policy</Link>
+                                <Link to="/privacy-policy">Privacy Policy</Link>
                             </li>
                             <li>
-                                <Link to="#">Terms of Use</Link>
+                                <Link to="/terms-of-use">Terms of Use</Link>
                             </li>
                             <li>
                                 <Link to="#">Refund Policy</Link>

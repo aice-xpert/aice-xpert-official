@@ -46,7 +46,7 @@ const Footer2 = forwardRef<HTMLElement, Record<string, never>>(function Footer2(
               <div className="d-flex flex-wrap align-items-start gap-5">
                 <div className="at-header-logo">
                   <Link to="/" className="text-decoration-none d-inline-flex align-items-center">
-                    <img src="/assets/imgs/template/logo/aice-logo.png" alt="Aice Xpert" width={186} height={40} style={{ width: "auto", height: "auto" }} />
+                    <img src="/assets/imgs/template/logo/aice-logo.png" alt="Aice Xpert" width={186} height={40} className="invert-0" style={{ width: "auto", height: "auto" }} />
                   </Link>
                 </div>
                 <div className="d-flex flex-column gap-3">
@@ -58,8 +58,7 @@ const Footer2 = forwardRef<HTMLElement, Record<string, never>>(function Footer2(
                   </h6>
                   <h6 className="text-white mb-0">
                     IT Services &amp; Consulting
-                    <br />
-                    Available Worldwide, Remote &amp; On-site
+                    <br /> Available Worldwide, Remote &amp; On-site
                   </h6>
                 </div>
               </div>
@@ -70,7 +69,7 @@ const Footer2 = forwardRef<HTMLElement, Record<string, never>>(function Footer2(
                 <div className="alt-footer-link-item col-6">
                   <ul>
                     <li className="mb-15">
-                      <Link to="/index-7">Home</Link>
+                      <Link to="/">Home</Link>
                     </li>
                     <li className="mb-15">
                       <Link to="/about-3">About</Link>
@@ -119,7 +118,15 @@ const Footer2 = forwardRef<HTMLElement, Record<string, never>>(function Footer2(
           <div className="footer-2-border pt-40 pb-40">
             <div className="row align-items-end g-4">
               <div className="col-lg-10 col-md-8">
-                <span className="at-footer-copyright">AICE XPERT © 2026</span>
+                <div className="d-flex flex-wrap align-items-center gap-3">
+                  <span className="at-footer-copyright">AICE XPERT © 2026</span>
+                  <Link to="/privacy-policy" className="at-footer-copyright text-white opacity-50 text-decoration-none">
+                    Privacy Policy
+                  </Link>
+                  <Link to="/terms-of-use" className="at-footer-copyright text-white opacity-50 text-decoration-none">
+                    Terms of Use
+                  </Link>
+                </div>
                 <div className="at-title-anim overflow-hidden">
                   <h2 className="footer-2-connect-title text-white mb-0 at-title-text text-scale-anim">Let&apos;s Connect</h2>
                 </div>

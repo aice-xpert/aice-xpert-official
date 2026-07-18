@@ -28,12 +28,12 @@ export default function Header7({ onOpenHamburgerMenu }: Header7Props) {
               </div>
               <div className="col-xl-10 col-6">
                 <div className="at-header-right gap-3 d-flex justify-content-end align-items-center">
-                  <div id="header7Nav" className="at-main-menu menu-light d-inline-flex justify-content-center style-1">
+                  <div id="header7Nav" className="at-main-menu menu-light d-none d-xl-inline-flex justify-content-center style-1">
                     <nav className="at-mobile-menu-active">
                       <MainMenu />
                     </nav>
                   </div>
-                  <div className="at-main-menu menu-light style-1 gap-3 d-flex justify-content-end align-items-center">
+                  <div className="at-main-menu menu-light style-1 gap-3 d-none d-xl-flex justify-content-end align-items-center">
                     <button className="at-header-menu-btn at-hamburger size-40 text-white" type="button">
                       <span className="at-hamburger__box">
                         <span className="at-hamburger__bar"></span>

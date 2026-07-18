@@ -200,7 +200,7 @@ export default function Footer10() {
                         <div className="col-xl-4 ms-xl-auto col-lg-6">
                             <div className="footer-10__newsletter">
                                 <p className="footer-10__newsletter-title mb-3 at_fade_anim" data-delay="0.1">
-                                    Sign up for<br />our monthly newsletter
+                                    Sign up for<br /> our monthly newsletter
                                 </p>
                                 <form
                                     className="footer-10__form at_fade_anim"

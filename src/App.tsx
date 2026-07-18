@@ -48,6 +48,8 @@ import PortfolioStackPage from "@/pages/PortfolioStackPage";
 import PortfolioVistaPage from "@/pages/PortfolioVistaPage";
 import PortfolioZstackPage from "@/pages/PortfolioZstackPage";
 import PricingPage from "@/pages/PricingPage";
+import PrivacyPolicyPage from "@/pages/PrivacyPolicyPage";
+import TermsOfUsePage from "@/pages/TermsOfUsePage";
 import ProductArchivePage from "@/pages/ProductArchivePage";
 import ProductCartPage from "@/pages/ProductCartPage";
 import ProductCheckoutPage from "@/pages/ProductCheckoutPage";
@@ -109,6 +111,7 @@ export default function App() {
         <Route path="/portfolio-details-4" element={<PortfolioDetails4Page />} />
         <Route path="/portfolio-details-6" element={<PortfolioDetails6Page />} />
         <Route path="/pricing" element={<PricingPage />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
         <Route path="/product-archive" element={<ProductArchivePage />} />
         <Route path="/product-cart" element={<ProductCartPage />} />
         <Route path="/product-checkout" element={<ProductCheckoutPage />} />
@@ -119,6 +122,7 @@ export default function App() {
         <Route path="/services-details" element={<ServicesDetailsPage />} />
         <Route path="/team" element={<TeamPage />} />
         <Route path="/team-details" element={<TeamDetailsPage />} />
+        <Route path="/terms-of-use" element={<TermsOfUsePage />} />
       </Route>
       <Route element={<MainLayout headerStyle={3} footerStyle={3} />}>
         <Route path="/index-3" element={<Home3Page />} />

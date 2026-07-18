@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import RevealText from "@/shared/effects/RevealText";
 
 {/* Home 7 Section 11 — Get in touch (contact form) */}
@@ -57,8 +58,9 @@ export default function Section11() {
                                 </button>
                             </div>
                             <p className="sec-4-about-form__disclaimer at_fade_anim" data-delay="0.1">
-                                By submitting, you agree to our <a href="#" className="sec-4-about-form__link">Terms</a> and{" "}
-                                <a href="#" className="sec-4-about-form__link">Privacy Policy</a>.
+                                By submitting, you agree to our{" "}
+                                <Link to="/terms-of-use" className="sec-4-about-form__link">Terms</Link> and{" "}
+                                <Link to="/privacy-policy" className="sec-4-about-form__link">Privacy Policy</Link>.
                             </p>
                         </form>
                     </div>

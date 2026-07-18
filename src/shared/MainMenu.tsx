@@ -4,7 +4,7 @@ import { MainMenuRootList } from "@/shared/mobile-menu/MobileMenuCloneContext";
 type Item = { to: string; label: string };
 
 const NAV_LINKS: Item[] = [
-  { to: "/index-7", label: "Home" },
+  { to: "/", label: "Home" },
   { to: "/about-3", label: "About" },
   { to: "/services-details", label: "Services" },
   { to: "/portfolio-1", label: "Portfolio" },

@@ -187,10 +187,10 @@ export default function Footer9() {
                         <span className="footer-9__copy">Orisa &copy; 2026</span>
                         <ul className="footer-9__policies list-unstyled d-flex flex-wrap gap-3 gap-xxl-4 mb-0">
                             <li>
-                                <Link to="#">Privacy Policy</Link>
+                                <Link to="/privacy-policy">Privacy Policy</Link>
                             </li>
                             <li>
-                                <Link to="#">Terms of Use</Link>
+                                <Link to="/terms-of-use">Terms of Use</Link>
                             </li>
                             <li>
                                 <Link to="#">Refund Policy</Link>

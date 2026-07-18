@@ -61,7 +61,7 @@ export default function Section4() {
                                     <div className="flex-grow-1 min-w-0">
                                         <h3 className="sec-4-home-7__loc-title h6 mb-3 at-char-animation">General Inquiries</h3>
                                         <div className="sec-4-home-7__loc-body at_fade_anim">
-                                            <p className="mb-2">IT Services &amp; Consulting<br />Available Worldwide, Remote &amp; On-site</p>
+                                            <p className="mb-2">IT Services &amp; Consulting<br /> Available Worldwide, Remote &amp; On-site</p>
                                             <p className="mb-2">
                                                 Phone:{" "}
                                                 <a href="tel:+1234567890" className="sec-4-home-7__loc-strong">+1 234 567 890</a>

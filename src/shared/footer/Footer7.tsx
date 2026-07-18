@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 // Footer 7 (Home 7) - Big nav with arrow SVGs, socials, decorative SVGs, contact, newsletter, "ELEVATE STARTUPS" word
 
 const NAV_LINKS = [
-    { label: "Home", href: "/index-7", delay: "0.1" },
+    { label: "Home", href: "/", delay: "0.1" },
     { label: "About", href: "/about-3", delay: "0.2" },
     { label: "Works", href: "/portfolio-1", delay: "0.3" },
     { label: "Careers", href: "/careers", delay: "0.35" },
@@ -179,7 +179,7 @@ export default function Footer7() {
                                     <Link to="mailto:hello@aicexpert.com">hello@aicexpert.com</Link>
                                 </p>
                                 <p className="footer-7__address mb-0 at_fade_anim" data-delay="0.3">
-                                    IT Services &amp; Consulting<br />Available Worldwide, Remote &amp; On-site
+                                    IT Services &amp; Consulting<br /> Available Worldwide, Remote &amp; On-site
                                 </p>
 
                                 <div className="footer-7__hours mt-30 at_fade_anim" data-delay="0.4">
@@ -193,7 +193,7 @@ export default function Footer7() {
                         <div className="col-xxl-3 col-lg-4 col-md-6 ms-xxl-auto">
                             <div className="footer-7__newsletter">
                                 <p className="footer-7__newsletter-title mb-3 at_fade_anim" data-delay="0.1">
-                                    Sign up for<br />our monthly newsletter
+                                    Sign up for<br /> our monthly newsletter
                                 </p>
                                 <form className="footer-7__form at_fade_anim" data-delay="0.2" action="#" method="post">
                                     <label className="visually-hidden" htmlFor="footer7Email">
@@ -258,10 +258,10 @@ export default function Footer7() {
                         <span className="footer-7__copy">AICE XPERT &copy; 2026</span>
                         <ul className="footer-7__policies list-unstyled d-flex flex-wrap gap-3 mb-0">
                             <li>
-                                <Link to="#">Privacy Policy</Link>
+                                <Link to="/privacy-policy">Privacy Policy</Link>
                             </li>
                             <li>
-                                <Link to="#">Terms of Use</Link>
+                                <Link to="/terms-of-use">Terms of Use</Link>
                             </li>
                             <li>
                                 <Link to="#">Refund Policy</Link>

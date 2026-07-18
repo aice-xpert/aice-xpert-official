@@ -1,0 +1,276 @@
+/* ============================================================
+   Legal pages (Privacy Policy, Terms of Use) — page-scoped
+   additions on top of main.css. Loaded globally (after main.css)
+   but only targets classes used on /privacy-policy and /terms-of-use.
+   ============================================================ */
+
+.sec-1-privacy-policy,
+.sec-2-privacy-policy,
+.sec-1-terms-of-use,
+.sec-2-terms-of-use {
+    --brand-green: #25843e;
+    --brand-green-dark: #1c6630;
+    --brand-green-tint: rgba(37, 132, 62, 0.1);
+}
+
+[data-bs-theme="dark"] .sec-1-privacy-policy,
+[data-bs-theme="dark"] .sec-2-privacy-policy,
+[data-bs-theme="dark"] .sec-1-terms-of-use,
+[data-bs-theme="dark"] .sec-2-terms-of-use {
+    --brand-green: #3aa85c;
+    --brand-green-tint: rgba(58, 168, 92, 0.16);
+}
+
+/* ---------- Hero decoration ---------- */
+
+.legal-hero-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.legal-hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--at-neutral-200) 1px, transparent 1px);
+    background-size: 26px 26px;
+    opacity: 0.5;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 70% 20%, #000 40%, transparent 90%);
+    mask-image: radial-gradient(ellipse 70% 60% at 70% 20%, #000 40%, transparent 90%);
+}
+
+.legal-hero-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.35;
+    background: var(--brand-green);
+    animation: legalFloat 10s ease-in-out infinite alternate;
+}
+
+.legal-hero-blob--1 {
+    width: 340px;
+    height: 340px;
+    top: -120px;
+    right: 6%;
+}
+
+.legal-hero-blob--2 {
+    width: 220px;
+    height: 220px;
+    bottom: -100px;
+    right: 28%;
+    opacity: 0.2;
+    animation-delay: -4s;
+    animation-duration: 13s;
+}
+
+[data-bs-theme="dark"] .legal-hero-blob {
+    opacity: 0.22;
+}
+
+[data-bs-theme="dark"] .legal-hero-grid {
+    opacity: 0.25;
+}
+
+@keyframes legalFloat {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+    to {
+        transform: translate(-16px, 20px) scale(1.08);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .legal-hero-blob {
+        animation: none;
+    }
+}
+
+.legal-readtime {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--at-neutral-500);
+    font-size: var(--at-fz-font-label);
+}
+
+.legal-readtime svg {
+    flex: none;
+}
+
+/* ---------- Quick-fact cards ---------- */
+
+.legal-fact {
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.legal-fact:hover {
+    border-color: transparent !important;
+    box-shadow: 0 16px 32px -20px rgba(0, 0, 0, 0.25);
+}
+
+.legal-fact__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--brand-green-tint);
+    color: var(--brand-green);
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.legal-fact:hover .legal-fact__icon {
+    background: var(--brand-green);
+    color: var(--at-common-white);
+    transform: scale(1.08);
+}
+
+/* ---------- Sticky table of contents ---------- */
+
+.legal-toc {
+    top: 120px;
+    max-height: calc(100vh - 160px);
+    overflow-y: auto;
+    transition: box-shadow 0.25s ease;
+}
+
+.legal-progress {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--at-neutral-100);
+    overflow: hidden;
+}
+
+.legal-progress__fill {
+    display: block;
+    height: 100%;
+    background: var(--brand-green);
+    border-radius: inherit;
+    transition: width 0.15s ease-out;
+}
+
+.legal-toc__item + .legal-toc__item {
+    margin-top: 4px;
+}
+
+.legal-toc__item a {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    color: var(--at-neutral-500);
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.legal-toc__item a:hover {
+    background-color: var(--at-neutral-50);
+    color: var(--at-common-black);
+    transform: translateX(2px);
+}
+
+.legal-toc__item a.is-active {
+    background-color: var(--brand-green-tint);
+    border-left-color: var(--brand-green);
+    color: var(--at-common-black);
+    font-weight: 600;
+}
+
+.legal-toc__number {
+    font-size: var(--at-fz-font-label);
+    font-weight: 600;
+    color: var(--at-neutral-300);
+    transition: color 0.2s ease;
+}
+
+.legal-toc__item a.is-active .legal-toc__number {
+    color: var(--brand-green);
+}
+
+/* ---------- Policy content blocks ---------- */
+
+.legal-block__number {
+    font-size: var(--at-fz-font-lg);
+    color: var(--at-neutral-300);
+    transition: color 0.3s ease;
+    scroll-margin-top: 130px;
+}
+
+.legal-block__number.is-active {
+    color: var(--brand-green);
+}
+
+.legal-block {
+    scroll-margin-top: 130px;
+}
+
+.legal-list {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+}
+
+.legal-list li {
+    position: relative;
+    padding-left: 22px;
+    color: var(--at-neutral-500);
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.legal-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--brand-green);
+}
+
+.legal-list li strong {
+    color: var(--at-common-black);
+}
+
+.legal-block__body a {
+    color: var(--brand-green-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+[data-bs-theme="dark"] .legal-block__body a {
+    color: var(--brand-green);
+}
+
+.legal-contact-card {
+    position: relative;
+    border-left: 3px solid var(--brand-green) !important;
+}
+
+.legal-contact-card a {
+    color: var(--at-common-black);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.legal-contact-card a:hover {
+    text-decoration: underline;
+    color: var(--brand-green-dark);
+}
+
+@media (max-width: 991.98px) {
+    .legal-toc {
+        position: static;
+        max-height: none;
+        margin-bottom: 24px;
+    }
+}

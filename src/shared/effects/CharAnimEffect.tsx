@@ -21,11 +21,17 @@ export default function CharAnimEffect() {
           el.style.opacity = "1";
 
           const chars = text.split("").map((char) => {
+            const isSpace = char === " ";
             const span = document.createElement("span");
-            span.textContent = char === " " ? " " : char;
+            span.textContent = isSpace ? " " : char;
             span.style.display = "inline-block";
             span.style.opacity = "0";
             span.style.transform = "translateY(20px)";
+            if (isSpace) {
+              // These headings commonly carry negative letter-spacing, which eats into the
+              // gap from both neighboring spans and can visually merge words -- pad it back out.
+              span.style.marginInline = "0.08em";
+            }
             el.appendChild(span);
             return span;
           });

@@ -192,7 +192,7 @@ export default function Footer11() {
                         <div className="col-xl-3 col-lg-4 col-md-6">
                             <div className="footer-11__newsletter">
                                 <p className="footer-11__newsletter-title mb-3 at_fade_anim" data-delay="0.1">
-                                    Sign up for<br />our monthly reel
+                                    Sign up for<br /> our monthly reel
                                 </p>
                                 <form
                                     className="footer-11__form at_fade_anim"

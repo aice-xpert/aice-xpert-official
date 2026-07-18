@@ -13310,12 +13310,14 @@ input.footer-15__form-input:focus {
 @media only screen and (min-width: 768px) and (max-width: 991px), only screen and (min-width: 576px) and (max-width: 767px), (max-width: 574.98px) {
   .sec-1-home-7__img-wrap {
     position: relative;
+    max-width: 100%;
+    margin-top: 0;
     height: 520px;
   }
 }
 @media (max-width: 574.98px) {
   .sec-1-home-7__img-wrap {
-    height: 420px;
+    height: 340px;
   }
 }
 .sec-1-home-7__img {

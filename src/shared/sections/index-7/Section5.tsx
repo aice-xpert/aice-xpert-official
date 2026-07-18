@@ -156,7 +156,7 @@ export default function Section5() {
             </div>
 
             <div className="container-fluid px-0">
-                <div className="client-capsule-wrapper-box" data-t-throwable-scene="true">
+                <div className="client-capsule-wrapper-box sec-5-home-7__throw" data-t-throwable-scene="true">
                     <div className="client-capsule-wrapper">
                         {CLIENT_LOGOS.map((logo, i) => (
                             <p key={i} data-t-throwable-el="">

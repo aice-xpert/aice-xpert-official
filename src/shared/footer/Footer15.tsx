@@ -42,8 +42,8 @@ export default function Footer15() {
                         </ul>
                         <ul className="footer-15__nav list-unstyled mb-0">
                             <li><a href="#">Jobs</a></li>
-                            <li><a href="#">Terms</a></li>
-                            <li><a href="#">Privacy</a></li>
+                            <li><a href="/terms-of-use">Terms</a></li>
+                            <li><a href="/privacy-policy">Privacy</a></li>
                             <li><a href="#">Help</a></li>
                         </ul>
                     </nav>
@@ -66,7 +66,7 @@ export default function Footer15() {
                 <section className="footer-15__panel footer-15__panel--news at_fade_anim" data-fade-from="bottom" data-delay=".2" aria-label="Newsletter signup">
                     <span className="footer-15__news-bg" aria-hidden="true" style={{ backgroundImage: "url('/assets/imgs/pages/home-15/footer-bg.webp')" }}></span>
                     <div className="footer-15__news-inner">
-                        <p className="footer-15__news-label mb-0">Sign up for<br />our monthly newsletter</p>
+                        <p className="footer-15__news-label mb-0">Sign up for<br /> our monthly newsletter</p>
                         <form className="footer-15__form" action="#" method="post" noValidate>
                             <label className="visually-hidden" htmlFor="footer15Email">Email address</label>
                             <input id="footer15Email" className="footer-15__form-input" type="email" name="email" placeholder="Email" required />
@@ -114,8 +114,8 @@ export default function Footer15() {
                     <div className="footer-15__legal">
                         <p className="footer-15__copy mb-0">Orisa &copy; 2026</p>
                         <ul className="footer-15__legal-links list-unstyled mb-0">
-                            <li><a href="#">Privacy Policy</a></li>
-                            <li><a href="#">Terms of Use</a></li>
+                            <li><a href="/privacy-policy">Privacy Policy</a></li>
+                            <li><a href="/terms-of-use">Terms of Use</a></li>
                             <li><a href="#">Refund Policy</a></li>
                         </ul>
                     </div>

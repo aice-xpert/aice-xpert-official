@@ -280,11 +280,11 @@ export default function Section1() {
                             </div>
                             <p className="sec-4-about-form__disclaimer">
                                 By submitting, you agree to our{" "}
-                                <Link to="#" className="sec-4-about-form__link">
+                                <Link to="/terms-of-use" className="sec-4-about-form__link">
                                     Terms
                                 </Link>{" "}
                                 and{" "}
-                                <Link to="#" className="sec-4-about-form__link">
+                                <Link to="/privacy-policy" className="sec-4-about-form__link">
                                     Privacy Policy
                                 </Link>
                                 .

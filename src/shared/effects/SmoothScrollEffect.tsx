@@ -12,6 +12,8 @@ type ScrollSmootherInstance = {
   scrollTop?: (value?: number) => number | ScrollSmootherInstance;
 };
 type TimelineInstance = { kill?: () => void };
+type GsapModule = { set: (target: Element, vars: object) => unknown; timeline: (vars: object) => { to: (target: Element, vars: object, position?: number) => TimelineInstance } };
+type ScrollTriggerModule = { refresh: () => void };
 
 /**
  * Smooth scroll (ScrollSmoother) + Footer Fixed Bottom reveal.
@@ -24,12 +26,69 @@ export default function SmoothScrollEffect() {
   const scrollSmootherRef = useRef<ScrollSmootherInstance | null>(null);
   const footerTimelineRef = useRef<TimelineInstance | null>(null);
   const resizeObserverRef = useRef<ResizeObserver | null>(null);
+  const footerResizeHandlerRef = useRef<(() => void) | null>(null);
   const { pathname, hash } = useLocation();
 
-  // One-time init of ScrollSmoother + footer reveal.
+  // Tears down the previous route's footer-reveal wiring (safe to call even if none was set up).
+  const teardownFooterReveal = () => {
+    resizeObserverRef.current?.disconnect();
+    resizeObserverRef.current = null;
+    if (footerResizeHandlerRef.current) {
+      window.removeEventListener("resize", footerResizeHandlerRef.current);
+      footerResizeHandlerRef.current = null;
+    }
+    footerTimelineRef.current?.kill?.();
+    footerTimelineRef.current = null;
+  };
+
+  // (Re)binds the fixed-bottom footer's placeholder height + reveal timeline to whatever
+  // footer/placeholder elements exist for the CURRENT route. Must be re-run on every route
+  // change — footerStyle (and therefore whether `.footer-fixed-bottom` exists at all) varies
+  // per route, and SPA navigation doesn't remount MainLayout to trigger a one-time effect.
+  const setupFooterReveal = (gsap: GsapModule, ScrollTrigger: ScrollTriggerModule) => {
+    teardownFooterReveal();
+
+    const footerFixedBottom = document.querySelector(".footer-fixed-bottom") as HTMLElement | null;
+    const footerPlaceholder = document.querySelector(".footer-placeholder") as HTMLElement | null;
+    const footerFixedBottomInner = document.querySelector(".footer-fixed-bottom .at-footer-area") as HTMLElement | null;
+    const mainElement = document.querySelector("#smooth-content main") as HTMLElement | null;
+
+    const updatePlaceholderHeight = () => {
+      if (!footerPlaceholder || !footerFixedBottom) return;
+      footerPlaceholder.style.height = `${footerFixedBottom.offsetHeight}px`;
+      ScrollTrigger.refresh();
+    };
+
+    if (footerFixedBottom && footerPlaceholder) {
+      updatePlaceholderHeight();
+      footerResizeHandlerRef.current = updatePlaceholderHeight;
+      window.addEventListener("resize", updatePlaceholderHeight);
+      resizeObserverRef.current = new ResizeObserver(() => {
+        updatePlaceholderHeight();
+      });
+      resizeObserverRef.current.observe(footerFixedBottom);
+    }
+
+    if (footerFixedBottom && footerFixedBottomInner && footerPlaceholder && mainElement) {
+      gsap.set(footerFixedBottomInner, { scale: 0.95 });
+      const tl = gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: footerPlaceholder,
+            start: "top bottom",
+            end: "bottom bottom",
+            scrub: 1,
+            invalidateOnRefresh: true,
+          },
+        })
+        .to(footerFixedBottomInner, { scale: 1, ease: "none" }, 0);
+      footerTimelineRef.current = tl;
+    }
+  };
+
+  // One-time init of ScrollSmoother + footer reveal for the route that's active on first mount.
   useEffect(() => {
     let mounted = true;
-    let resizeHandler: (() => void) | null = null;
 
     const init = async () => {
       const gsap = (await import("gsap")).default;
@@ -40,26 +99,8 @@ export default function SmoothScrollEffect() {
 
       const smoothWrapper = document.getElementById("smooth-wrapper");
       const smoothContent = document.getElementById("smooth-content");
-      const footerFixedBottom = document.querySelector(".footer-fixed-bottom") as HTMLElement | null;
-      const footerPlaceholder = document.querySelector(".footer-placeholder") as HTMLElement | null;
-      const footerFixedBottomInner = document.querySelector(".footer-fixed-bottom .at-footer-area") as HTMLElement | null;
-      const mainElement = document.querySelector("#smooth-content main") as HTMLElement | null;
 
-      const updatePlaceholderHeight = () => {
-        if (!footerPlaceholder || !footerFixedBottom || !mounted) return;
-        footerPlaceholder.style.height = `${footerFixedBottom.offsetHeight}px`;
-        ScrollTrigger.refresh();
-      };
-
-      if (footerFixedBottom && footerPlaceholder) {
-        updatePlaceholderHeight();
-        resizeHandler = updatePlaceholderHeight;
-        window.addEventListener("resize", resizeHandler);
-        resizeObserverRef.current = new ResizeObserver(() => {
-          updatePlaceholderHeight();
-        });
-        resizeObserverRef.current.observe(footerFixedBottom);
-      }
+      setupFooterReveal(gsap, ScrollTrigger);
 
       if (!mounted) return;
 
@@ -82,43 +123,23 @@ export default function SmoothScrollEffect() {
       }
 
       if (!mounted) return;
-      updatePlaceholderHeight();
-
-      // Footer Fixed Bottom reveal
-      if (footerFixedBottom && footerFixedBottomInner && footerPlaceholder && mainElement) {
-        gsap.set(footerFixedBottomInner, { scale: 0.95 });
-        const tl = gsap
-          .timeline({
-            scrollTrigger: {
-              trigger: footerPlaceholder,
-              start: "top bottom",
-              end: "bottom bottom",
-              scrub: 1,
-              invalidateOnRefresh: true,
-            },
-          })
-          .to(footerFixedBottomInner, { scale: 1, ease: "none" }, 0);
-        footerTimelineRef.current = tl;
-      }
+      setupFooterReveal(gsap, ScrollTrigger);
     };
 
     void init();
 
     return () => {
       mounted = false;
-      if (resizeHandler) window.removeEventListener("resize", resizeHandler);
-      resizeObserverRef.current?.disconnect();
-      resizeObserverRef.current = null;
-      footerTimelineRef.current?.kill?.();
-      footerTimelineRef.current = null;
+      teardownFooterReveal();
       scrollSmootherRef.current?.kill?.();
       scrollSmootherRef.current = null;
     };
   }, []);
 
-  // Re-scan `[data-speed]` / `[data-lag]` only on SUBSEQUENT route changes (not the initial
-  // render — `effects: true` at create time already scanned). ScrollSmoother only auto-scans
-  // once, so SPA navigation needs us to re-apply manually for the new page's sections.
+  // Re-scan `[data-speed]` / `[data-lag]` and re-bind the footer reveal on SUBSEQUENT route
+  // changes (not the initial render — the effect above already handled it). ScrollSmoother
+  // only auto-scans once and footerStyle varies per route, so SPA navigation needs both
+  // re-applied manually for the new page's DOM.
   const firstRenderRef = useRef(true);
   useEffect(() => {
     if (firstRenderRef.current) {
@@ -148,11 +169,11 @@ export default function SmoothScrollEffect() {
     // Safety net in case ScrollSmoother never becomes ready below.
     if (!hash) window.scrollTo(0, 0);
 
-    const apply = () => {
+    const apply = async () => {
       if (cancelled) return;
       const smoother = scrollSmootherRef.current;
       if (!smoother?.effects) {
-        if (attempts++ < 60) requestAnimationFrame(apply);
+        if (attempts++ < 60) requestAnimationFrame(() => void apply());
         return;
       }
       const els = Array.from(
@@ -163,6 +184,12 @@ export default function SmoothScrollEffect() {
       if (els.length > 0) {
         smoother.effects(els, { refresh: false });
       }
+
+      const gsap = (await import("gsap")).default;
+      const ScrollTrigger = (await import("gsap/ScrollTrigger")).default;
+      if (cancelled) return;
+      setupFooterReveal(gsap, ScrollTrigger);
+
       smoother.refresh?.(true);
 
       // ScrollTrigger's own refresh/pin recalculation keeps nudging the scroll position for
@@ -179,7 +206,7 @@ export default function SmoothScrollEffect() {
       settle();
     };
 
-    requestAnimationFrame(apply);
+    requestAnimationFrame(() => void apply());
     return () => {
       cancelled = true;
     };

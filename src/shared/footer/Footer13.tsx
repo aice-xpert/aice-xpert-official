@@ -130,8 +130,8 @@ export default function Footer13() {
                     <li><a href="https://vimeo.com" target="_blank" rel="noopener">Vimeo</a></li>
                 </ul>
                 <ul className="footer-13__legal-links list-unstyled mb-0">
-                    <li><a href="#">Privacy</a></li>
-                    <li><a href="#">Terms</a></li>
+                    <li><a href="/privacy-policy">Privacy</a></li>
+                    <li><a href="/terms-of-use">Terms</a></li>
                     <li><a href="#">Imprint</a></li>
                     <li><a href="#">Cookies</a></li>
                 </ul>
