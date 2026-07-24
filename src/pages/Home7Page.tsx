@@ -6,7 +6,7 @@ import Section4 from "@/shared/sections/index-7/Section4";
 import Section5 from "@/shared/sections/index-7/Section5";
 import Section6 from "@/shared/sections/index-7/Section6";
 import Section7 from "@/shared/sections/index-7/Section7";
-import Section8 from "@/shared/sections/index-7/Section8";
+// import Section8 from "@/shared/sections/index-7/Section8"; // "Meet our team" — disabled per request
 import Section9 from "@/shared/sections/index-7/Section9";
 import Section10 from "@/shared/sections/index-7/Section10";
 import Section11 from "@/shared/sections/index-7/Section11";
@@ -25,7 +25,7 @@ export default function Home7Page() {
                 <Section5 />
                 <Section6 />
                 <Section7 />
-                <Section8 />
+                {/* <Section8 /> Meet our team — disabled per request */}
                 <Section9 />
                 <Section10 />
                 <Section11 />

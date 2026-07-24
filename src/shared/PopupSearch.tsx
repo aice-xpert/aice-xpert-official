@@ -1,19 +1,8 @@
-import { Link } from "react-router-dom";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { searchSite } from "@/shared/search/searchIndex";
 
-const POPULAR_SEARCHES = [
-  "AI Applications",
-  "Web Development",
-  "Mobile App Development",
-  "Machine Learning",
-  "Cloud Solutions",
-  "IT Consulting",
-  "Innovative",
-  "Reliable",
-  "Scalable",
-  "Secure",
-  "Impactful",
-  "Dynamic",
-];
+const POPULAR_SEARCHES = ["Services", "Portfolio", "Careers", "Pricing", "Blog", "Contact"];
 
 interface PopupSearchProps {
   open: boolean;
@@ -21,6 +10,31 @@ interface PopupSearchProps {
 }
 
 export default function PopupSearch({ open, onClose }: PopupSearchProps) {
+  const [query, setQuery] = useState("");
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const navigate = useNavigate();
+
+  const results = useMemo(() => searchSite(query), [query]);
+
+  // Reset the query and focus the input fresh every time the popup opens.
+  useEffect(() => {
+    if (open) {
+      setQuery("");
+      const id = window.setTimeout(() => inputRef.current?.focus(), 50);
+      return () => window.clearTimeout(id);
+    }
+  }, [open]);
+
+  const goTo = (url: string) => {
+    onClose();
+    navigate(url);
+  };
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (results.length > 0) goTo(results[0].url);
+  };
+
   return (
     <>
       <div
@@ -37,7 +51,7 @@ export default function PopupSearch({ open, onClose }: PopupSearchProps) {
             <div className="col-lg-12">
               <div className="at-search-top d-flex justify-content-between align-items-center">
                 <div className="at-header-logo at-search-logo">
-                  <Link to="/" className="text-decoration-none d-inline-flex align-items-center">
+                  <Link to="/" className="text-decoration-none d-inline-flex align-items-center" onClick={onClose}>
                     <img src="/assets/imgs/template/logo/aice-logo.png" alt="Aice Xpert" width={186} height={40} className="invert-0" style={{ width: "auto", height: "auto" }} />
                   </Link>
                 </div>
@@ -50,11 +64,20 @@ export default function PopupSearch({ open, onClose }: PopupSearchProps) {
           <div className="row justify-content-center">
             <div className="col-lg-12">
               <div className="at-search-form">
-                <form action="#" onSubmit={(e) => e.preventDefault()}>
+                <form action="#" onSubmit={handleSubmit} role="search">
                   <div className="at-search-form-input">
-                    <input type="text" placeholder="Find what you need…" required />
+                    <input
+                      ref={inputRef}
+                      type="text"
+                      placeholder="Find what you need…"
+                      required
+                      value={query}
+                      onChange={(e) => setQuery(e.target.value)}
+                      aria-label="Search the site"
+                      autoComplete="off"
+                    />
                     <span className="at-search-focus-border" />
-                    <button className="at-search-form-btn at-btn" type="submit">
+                    <button className="at-search-form-btn at-btn" type="submit" disabled={results.length === 0}>
                       <span>
                         <span className="text-1">Search</span>
                         <span className="text-2">Search</span>
@@ -84,24 +107,50 @@ export default function PopupSearch({ open, onClose }: PopupSearchProps) {
                 </form>
               </div>
             </div>
-            <div className="col-12">
-              <div className="at-categories">
-                <h3 className="at-categories-title">Popular searches</h3>
-                <ul className="at-categories-list">
-                  {POPULAR_SEARCHES.map((label) => (
-                    <li key={label}>
-                      <a href="#" className="at-categories-item" onClick={(e) => e.preventDefault()}>
-                        {label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+
+            {query.trim() ? (
+              <div className="col-lg-12">
+                <div className="at-categories at-search-results">
+                  <h3 className="at-categories-title">
+                    {results.length > 0 ? `${results.length} result${results.length > 1 ? "s" : ""}` : "No results"}
+                  </h3>
+                  {results.length > 0 ? (
+                    <ul className="at-search-results-list list-unstyled">
+                      {results.map((entry) => (
+                        <li key={entry.url}>
+                          <button type="button" className="at-search-result-item" onClick={() => goTo(entry.url)}>
+                            <span className="at-search-result-item__title">{entry.title}</span>
+                            <span className="at-search-result-item__desc">{entry.description}</span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="at-search-results-empty">
+                      Nothing matched &ldquo;{query}&rdquo;. Try a different term, or browse popular searches below.
+                    </p>
+                  )}
+                </div>
               </div>
-            </div>
+            ) : (
+              <div className="col-12">
+                <div className="at-categories">
+                  <h3 className="at-categories-title">Popular searches</h3>
+                  <ul className="at-categories-list">
+                    {POPULAR_SEARCHES.map((label) => (
+                      <li key={label}>
+                        <button type="button" className="at-categories-item" onClick={() => setQuery(label)}>
+                          {label}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
     </>
   );
 }
-

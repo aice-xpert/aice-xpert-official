@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import RevealText from "@/shared/effects/RevealText";
 
@@ -52,6 +53,27 @@ const CARDS = [
 ];
 
 export default function Section6() {
+    const chipsRef = useRef<HTMLDivElement | null>(null);
+    const [barsVisible, setBarsVisible] = useState(false);
+
+    // Trigger the left-to-right bar-load reveal once, the first time the chips scroll into view.
+    useEffect(() => {
+        const el = chipsRef.current;
+        if (!el) return;
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setBarsVisible(true);
+                    observer.disconnect();
+                }
+            },
+            { threshold: 0.3 },
+        );
+        observer.observe(el);
+        return () => observer.disconnect();
+    }, []);
+
     return (
         <div className="sec-6-home-7 p-relative bg-neutral-0">
             <div className="container-2200 px-lg-5 px-3">
@@ -72,14 +94,12 @@ export default function Section6() {
                 </div>
 
                 {/* Waterfall chip labels (staircase pattern) */}
-                <div className="sec-6-home-7__chips d-none d-lg-flex flex-column mb-80">
+                <div
+                    ref={chipsRef}
+                    className={`sec-6-home-7__chips d-none d-lg-flex flex-column mb-80${barsVisible ? " is-bar-visible" : ""}`}
+                >
                     {CHIPS.map((chip, i) => (
-                        <span
-                            key={i}
-                            className={`sec-6-home-7__chip ${chip.className} at_fade_anim`}
-                            data-fade-offset="100"
-                            data-delay={chip.delay}
-                        >
+                        <span key={i} className={`sec-6-home-7__chip ${chip.className}`}>
                             <span className="sec-6-home-7__chip-text">{chip.text}</span>
                         </span>
                     ))}
