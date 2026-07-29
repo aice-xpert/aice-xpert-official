@@ -11,7 +11,7 @@ export default function ServicesDetailsPage() {
     <>
       <PageMeta
         title="Services - AICE XPERT"
-        description="Explore AICE XPERT's IT services: AI applications, web development, mobile app development, and machine learning, tailored to enhance efficiency and drive growth."
+        description="Explore AICE XPERT's services: AI applications, web development, mobile app development, and machine learning tailored to your business."
       />
                 <Section1 />
                 <Section2 />

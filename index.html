@@ -4,16 +4,45 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="x-ua-compatible" content="ie=edge" />
-    <meta
-      name="description"
-      content="AICE XPERT delivers innovative IT solutions including AI applications, web development, mobile app development, and machine learning to help businesses streamline operations and drive growth."
-    />
-    <title>AICE XPERT - IT Services & IT Consulting</title>
+    <meta name="theme-color" content="#25843e" />
+    <title>AICE XPERT - AI, Web & Mobile App Development Company</title>
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/imgs/template/logo/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/imgs/template/logo/favicon-16.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/assets/imgs/template/logo/favicon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/imgs/template/logo/favicon-180.png" />
     <link rel="shortcut icon" type="image/png" href="/assets/imgs/template/logo/favicon-32.png" />
+
+    <!-- No static description / canonical / OG / Twitter tags here on purpose: every route
+         (real or demo) renders its own via PageMeta + SeoRouteDefaults once React mounts.
+         A static duplicate here would sit alongside those and could be picked up by
+         "first tag wins" crawlers instead of the correct per-page one — worse than omitting it. -->
+
+    <!-- Structured data: Organization + WebSite -->
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "AICE XPERT",
+          "legalName": "AICE XPERT (Private) Limited",
+          "url": "https://aicexpert.com",
+          "logo": "https://aicexpert.com/assets/imgs/template/logo/aice-logo.png",
+          "description": "AICE XPERT builds AI applications, web platforms, mobile apps, and machine learning systems that help businesses streamline operations and drive growth.",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Moon Market, 13 C1, Civic Center Commercial Area, Faisal Town",
+            "addressLocality": "Lahore",
+            "addressCountry": "PK"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": "AICE XPERT",
+          "url": "https://aicexpert.com"
+        }
+      ]
+    </script>
 
     <!-- Google Fonts: DM Sans (matches Next.js next/font/google) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

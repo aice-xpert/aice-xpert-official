@@ -12,7 +12,7 @@ export default function About3Page() {
     <>
       <PageMeta
         title="About Us - AICE XPERT"
-        description="AICE XPERT empowers businesses to unlock the potential of artificial intelligence and transform their digital landscape through tailored IT solutions and consulting."
+        description="AICE XPERT helps businesses unlock the potential of AI and transform their digital landscape through tailored technology solutions and consulting."
       />
                 <Section1 />
                 <Section2 />

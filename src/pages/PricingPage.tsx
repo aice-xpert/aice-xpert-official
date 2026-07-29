@@ -6,7 +6,11 @@ import Section3 from "@/shared/sections/about-3/Section7";
 export default function PricingPage() {
   return (
     <>
-      <PageMeta title="Orisa - Pricing" />
+      <PageMeta
+        title="Pricing - AICE XPERT"
+        description="Transparent pricing plans for AICE XPERT's AI, web development, mobile app, and machine learning services — built to fit projects of every size."
+      />
+                <h1 className="visually-hidden">Pricing</h1>
                 <Section1 className="pt-100" showNoise={false} />
                 <Section2 />
                 <Section3 />

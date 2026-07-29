@@ -36,6 +36,7 @@ import ThemeRouteSync from "@/shared/effects/ThemeRouteSync";
 import BackToTop from "@/shared/elements/BackToTop";
 import WhatsAppFloat from "@/shared/elements/WhatsAppFloat";
 import SmoothScrollEffect from "@/shared/effects/SmoothScrollEffect";
+import SeoRouteDefaults from "@/seo/SeoRouteDefaults";
 
 type HeaderHandlers = {
   onOpenSearch?: () => void;
@@ -178,6 +179,7 @@ export default function MainLayout({
 
   return (
     <MobileMenuCloneProvider>
+      <SeoRouteDefaults />
       <div className="px-blur-bottom" />
       <SmoothScrollEffect />
       <GlobalEffects />

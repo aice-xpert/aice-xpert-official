@@ -15,8 +15,8 @@ export default function Home7Page() {
   return (
     <>
       <PageMeta
-        title="AICE XPERT - IT Services & IT Consulting"
-        description="AICE XPERT specializes in innovative IT solutions, including AI applications, web development, mobile app development, and machine learning. We empower businesses to enhance efficiency, streamline processes, and drive growth through tailored technology strategies."
+        title="AICE XPERT - AI, Web & Mobile App Development Company"
+        description="AICE XPERT builds AI applications, web platforms, mobile apps, and machine learning systems that help businesses streamline operations and grow."
       />
                 <Section1 />
                 <Section2 />
