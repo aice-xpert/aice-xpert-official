@@ -14,20 +14,20 @@ const ARROW_SVG = (
 
 const BLOG_POSTS = [
     {
-        img: "/assets/imgs/pages/img-190.webp",
-        title:
-            "Beyond the Accuracy Score: Why Scalability is the True Metric of Production AI",
-        author: "Olivia",
-        authorHref: "/team-details",
-        date: "July 3, 2026",
+        img: "https://images.pexels.com/photos/6077861/pexels-photo-6077861.jpeg?cs=srgb&dl=pexels-ekaterina-bolovtsova-6077861.jpg&fm=jpg&w=800",
+        title: "Understanding Class Imbalance in Machine Learning",
+        href: "/blog/understanding-class-imbalance-machine-learning",
+        author: "AICE XPERT Team",
+        authorHref: "/team",
+        date: "August 6, 2026",
     },
     {
-        img: "/assets/imgs/pages/img-191.webp",
-        title:
-            "Optimizing Real-Time Detection: Strategies for Reducing Latency in Edge Computing",
-        author: "Lucas",
-        authorHref: "/team-details",
-        date: "July 17, 2026",
+        img: "https://images.pexels.com/photos/17483874/pexels-photo-17483874.png?cs=srgb&dl=pexels-googledeepmind-17483874.jpg&fm=jpg&w=800",
+        title: "What Is SMOTE and Why Does It Matter?",
+        href: "/blog/what-is-smote-and-why-it-matters",
+        author: "AICE XPERT Team",
+        authorHref: "/team",
+        date: "August 6, 2026",
     },
 ];
 
@@ -62,29 +62,31 @@ export default function Section1() {
                     <div className="col-lg-4 col-12">
                         <div className="alt-portfolio-item mb-30 at-hover-item">
                             <Link
-                                to="/blog-details"
+                                to="/blog/gans-for-data-augmentation"
                                 className="alt-portfolio-thumb mb-15 rounded-0 p-relative fix d-block"
                             >
                                 <img
-                                    className="w-100 scale-img-from-to"
+                                    className="w-100 h-100 scale-img-from-to"
                                     data-value-1="1.5"
                                     data-value-2="1"
-                                    src="/assets/imgs/pages/img-189.webp"
-                                    alt="AICE XPERT"
+                                    src="https://images.pexels.com/photos/18069856/pexels-photo-18069856.png?cs=srgb&dl=pexels-googledeepmind-18069856.jpg&fm=jpg&w=800"
+                                    alt="Abstract illustration representing two AI systems in creative collaboration, evoking a GAN's generator and discriminator"
                                     width={450}
-                                    height={550} loading="lazy" />
+                                    height={550}
+                                    style={{ objectFit: "cover" }}
+                                    loading="lazy" />
                                 <span className="alt-portfolio-btn start-0 end-0 mx-4">
                                     <span className="content">
                                         <span className="bg-transparent text-uppercase border px-3 py-1 rounded-pill text-white fz-font-label">
                                             GENERATIVE AI
                                         </span>
                                         <h4 className="fw-600 text-white mb-0 mt-20">
-                                            Lessons Learned from Large-Scale LLM
+                                            GANs for Data Augmentation
                                         </h4>
                                         <p className="text-white fz-font-lg mb-0 mt-10 text-truncate-3 des">
-                                            Moving a Large Language Model from a local notebook to a
-                                            global production environment reveals challenges that
-                                            benchmarks don&apos;t show.
+                                            How two competing neural networks — a generator and a
+                                            discriminator — learn to create realistic synthetic data,
+                                            and when they beat simpler techniques like SMOTE.
                                         </p>
                                     </span>
                                 </span>
@@ -94,7 +96,7 @@ export default function Section1() {
                     {BLOG_POSTS.map((post, i) => (
                         <div key={i} className="col-lg-4 col-12">
                             <ArticleCard1
-                                linkPost="/blog-details"
+                                linkPost={post.href}
                                 linkAuthor={post.authorHref}
                                 img={post.img}
                                 title={post.title}

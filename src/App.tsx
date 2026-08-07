@@ -1,6 +1,14 @@
 import { Route, Routes } from "react-router-dom";
 import MainLayout from "@/layouts/MainLayout";
 import Preloader from "@/shared/elements/Preloader";
+import UnderstandingClassImbalancePage from "@/pages/blog/UnderstandingClassImbalancePage";
+import WhatIsSmotePage from "@/pages/blog/WhatIsSmotePage";
+import BorderlineSmoteVsSmotePage from "@/pages/blog/BorderlineSmoteVsSmotePage";
+import AdasynVsSmotePage from "@/pages/blog/AdasynVsSmotePage";
+import HybridSamplingTechniquesPage from "@/pages/blog/HybridSamplingTechniquesPage";
+import DataAugmentationPage from "@/pages/blog/DataAugmentationPage";
+import SyntheticDataGenerationPage from "@/pages/blog/SyntheticDataGenerationPage";
+import GansForDataAugmentationPage from "@/pages/blog/GansForDataAugmentationPage";
 import About1Page from "@/pages/About1Page";
 import About2Page from "@/pages/About2Page";
 import About3Page from "@/pages/About3Page";
@@ -95,6 +103,14 @@ export default function App() {
         <Route path="/archive-3" element={<Archive3Page />} />
         <Route path="/archive-4" element={<Archive4Page />} />
         <Route path="/blog-details" element={<BlogDetailsPage />} />
+        <Route path="/blog/understanding-class-imbalance-machine-learning" element={<UnderstandingClassImbalancePage />} />
+        <Route path="/blog/what-is-smote-and-why-it-matters" element={<WhatIsSmotePage />} />
+        <Route path="/blog/borderline-smote-vs-smote" element={<BorderlineSmoteVsSmotePage />} />
+        <Route path="/blog/adasyn-vs-smote" element={<AdasynVsSmotePage />} />
+        <Route path="/blog/hybrid-sampling-techniques" element={<HybridSamplingTechniquesPage />} />
+        <Route path="/blog/data-augmentation-for-machine-learning" element={<DataAugmentationPage />} />
+        <Route path="/blog/synthetic-data-generation-using-ai" element={<SyntheticDataGenerationPage />} />
+        <Route path="/blog/gans-for-data-augmentation" element={<GansForDataAugmentationPage />} />
         <Route path="/careers" element={<CareersPage />} />
         <Route path="/coming-soon" element={<ComingSoonPage />} />
         <Route path="/contact-1" element={<Contact1Page />} />

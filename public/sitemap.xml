@@ -37,6 +37,54 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://aicexpert.com/blog/understanding-class-imbalance-machine-learning</loc>
+    <lastmod>2026-08-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aicexpert.com/blog/what-is-smote-and-why-it-matters</loc>
+    <lastmod>2026-08-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aicexpert.com/blog/borderline-smote-vs-smote</loc>
+    <lastmod>2026-08-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aicexpert.com/blog/adasyn-vs-smote</loc>
+    <lastmod>2026-08-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aicexpert.com/blog/hybrid-sampling-techniques</loc>
+    <lastmod>2026-08-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aicexpert.com/blog/data-augmentation-for-machine-learning</loc>
+    <lastmod>2026-08-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aicexpert.com/blog/synthetic-data-generation-using-ai</loc>
+    <lastmod>2026-08-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aicexpert.com/blog/gans-for-data-augmentation</loc>
+    <lastmod>2026-08-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://aicexpert.com/pricing</loc>
     <lastmod>2026-07-18</lastmod>
     <changefreq>monthly</changefreq>

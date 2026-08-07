@@ -20,6 +20,14 @@ export const CANONICAL_PATHS = [
   "/contact-2",
   "/privacy-policy",
   "/terms-of-use",
+  "/blog/understanding-class-imbalance-machine-learning",
+  "/blog/what-is-smote-and-why-it-matters",
+  "/blog/borderline-smote-vs-smote",
+  "/blog/adasyn-vs-smote",
+  "/blog/hybrid-sampling-techniques",
+  "/blog/data-augmentation-for-machine-learning",
+  "/blog/synthetic-data-generation-using-ai",
+  "/blog/gans-for-data-augmentation",
 ] as const;
 
 export function isCanonicalPath(pathname: string): boolean {
