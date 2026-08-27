@@ -59,6 +59,8 @@ import PortfolioDetails3Page from "@/pages/PortfolioDetails3Page";
 import PortfolioDetails4Page from "@/pages/PortfolioDetails4Page";
 import PortfolioDetails5Page from "@/pages/PortfolioDetails5Page";
 import PortfolioDetails6Page from "@/pages/PortfolioDetails6Page";
+import DoTaskForMePage from "@/pages/DoTaskForMePage";
+import SamCardPage from "@/pages/SamCardPage";
 import PortfolioHorizontalPage from "@/pages/PortfolioHorizontalPage";
 import PortfolioSplitPage from "@/pages/PortfolioSplitPage";
 import PortfolioStackPage from "@/pages/PortfolioStackPage";
@@ -145,6 +147,8 @@ export default function App() {
         <Route path="/portfolio-details-3" element={<PortfolioDetails3Page />} />
         <Route path="/portfolio-details-4" element={<PortfolioDetails4Page />} />
         <Route path="/portfolio-details-6" element={<PortfolioDetails6Page />} />
+        <Route path="/portfolio/do-task-for-me" element={<DoTaskForMePage />} />
+        <Route path="/portfolio/samcard" element={<SamCardPage />} />
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
         <Route path="/product-archive" element={<ProductArchivePage />} />

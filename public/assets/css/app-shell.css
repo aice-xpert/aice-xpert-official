@@ -4,19 +4,10 @@
    brand logo shadow. Loaded globally.
    ============================================================ */
 
-/* ---------- Brand logo — very light drop shadow, theme-aware ---------- */
+/* ---------- Brand logo — swaps to the white mark on dark backgrounds ---------- */
 
-.brand-logo-shadow {
-    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.1));
-    transition: filter 0.3s ease;
-}
-
-[data-bs-theme="dark"] .brand-logo-shadow.invert-0 {
-    filter: invert(0) drop-shadow(0 2px 6px rgba(255, 255, 255, 0.16)) !important;
-}
-
-[data-bs-theme="dark"] .brand-logo-shadow:not(.invert-0) {
-    filter: drop-shadow(0 2px 6px rgba(255, 255, 255, 0.16));
+[data-bs-theme="dark"] .brand-logo-swap {
+    content: url("/assets/imgs/template/logo/aice-logo-white.png");
 }
 
 .app-preloader {
@@ -242,4 +233,40 @@
     color: var(--at-neutral-500);
     font-size: 15px;
     margin: 0;
+}
+
+/* ---------- Portfolio case-study detail list (checkmark bullets) ---------- */
+
+.portfolio-detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+}
+
+.portfolio-detail-list__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--at-neutral-950, #0f0f0f);
+}
+
+.portfolio-detail-list__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin-top: 3px;
+    border-radius: 50%;
+    background: var(--at-theme-primary, #25843e);
+    color: #fff;
+}
+
+.portfolio-detail-list__icon svg {
+    width: 10px;
+    height: 10px;
 }

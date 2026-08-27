@@ -19,8 +19,8 @@ export default function Header7({ onOpenHamburgerMenu }: Header7Props) {
                     <img
                       width={186}
                       height={40}
-                      className="invert-0 brand-logo-shadow"
-                      src="/assets/imgs/template/logo/aice-logo.png"
+                      className="invert-0"
+                      src="/assets/imgs/template/logo/aice-logo-white.png"
                       alt="Aice Xpert"
                       style={{ width: "auto", height: "auto" }} loading="lazy" />
                   </Link>

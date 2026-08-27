@@ -12,7 +12,7 @@ const FEATURE_DATA = [
             </svg>
         ),
         title: "Rapid Delivery",
-        desc: "Speed matters. We&rsquo;ve optimized our workflow to deliver high-quality AI, web, and mobile solutions in weeks, not months, without sacrificing quality.",
+        desc: "Speed matters. We've optimized our workflow to deliver high-quality AI, web, and mobile solutions in weeks, not months, without sacrificing quality.",
     },
     {
         icon: (
@@ -24,7 +24,7 @@ const FEATURE_DATA = [
             </svg>
         ),
         title: "Strategy-Led Engineering",
-        desc: "We don&rsquo;t just build features; we build solutions. Our process focuses on business goals, user needs, and measurable outcomes from day one.",
+        desc: "We don't just build features; we build solutions. Our process focuses on business goals, user needs, and measurable outcomes from day one.",
     },
     {
         icon: (
@@ -44,9 +44,9 @@ const STAT_DATA = [
 ];
 
 const IMG_DATA = [
-    { src: "/assets/imgs/pages/home-7/sec2-img-1.webp", alt: "AICE XPERT" },
-    { src: "/assets/imgs/pages/home-7/sec2-img-2.webp", alt: "AICE XPERT" },
-    { src: "/assets/imgs/pages/home-7/sec2-img-3.webp", alt: "AICE XPERT" },
+    { src: "/assets/imgs/pages/home-7/delivery.jpg", alt: "Two colleagues shaking hands on a completed project" },
+    { src: "/assets/imgs/pages/home-7/engineering.jpg", alt: "Software engineer writing code on a multi-monitor setup" },
+    { src: "/assets/imgs/pages/home-7/scalability.jpg", alt: "Rows of server racks in a modern data center" },
 ];
 
 const EYEBROW_ARROW_SVG = (

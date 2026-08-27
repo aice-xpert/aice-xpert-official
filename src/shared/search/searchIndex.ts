@@ -78,6 +78,18 @@ export const SEARCH_INDEX: SearchEntry[] = [
     keywords: ["portfolio", "work", "case studies", "projects", "works"],
   },
   {
+    title: "Do Task For Me",
+    description: "Full-stack task management & assignment platform built with Node.js and MongoDB.",
+    url: "/portfolio/do-task-for-me",
+    keywords: ["do task for me", "task management", "node.js", "mongodb", "google drive", "case study"],
+  },
+  {
+    title: "SamCard",
+    description: "Digital business card platform with custom QR codes and analytics.",
+    url: "/portfolio/samcard",
+    keywords: ["samcard", "digital business card", "qr code", "networking", "case study"],
+  },
+  {
     title: "Blog",
     description: "Insights and articles for founders and product teams.",
     url: "/archive-1",

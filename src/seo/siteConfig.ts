@@ -36,6 +36,8 @@ export const CANONICAL_PATHS = [
   "/services/dotnet-migration",
   "/services/automation-testing",
   "/services/machine-learning",
+  "/portfolio/do-task-for-me",
+  "/portfolio/samcard",
 ] as const;
 
 export function isCanonicalPath(pathname: string): boolean {

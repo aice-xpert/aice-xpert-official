@@ -48,7 +48,7 @@ export default function Section2() {
                         </h2>
 
                         <div className="sec-2-home-14__body at_fade_anim" data-fade-from="bottom" data-delay=".2">
-                            <p>Twelve years inside the frame &mdash; editorial, fashion, documentary, and quiet portraits for people who would rather be doing something else. We don&rsquo;t chase trends; we build images that hold their light a long time after the cover comes off the press.</p>
+                            <p>Twelve years inside the frame &mdash; editorial, fashion, documentary, and quiet portraits for people who would rather be doing something else. We don't chase trends; we build images that hold their light a long time after the cover comes off the press.</p>
                             <p className="mb-0">Clients trust us to shape the entire arc: from concept and casting through post-production. Most projects begin with a long conversation. Many of them end up on magazine covers.</p>
                         </div>
 

@@ -52,7 +52,7 @@ export default function PopupSearch({ open, onClose }: PopupSearchProps) {
               <div className="at-search-top d-flex justify-content-between align-items-center">
                 <div className="at-header-logo at-search-logo">
                   <Link to="/" className="text-decoration-none d-inline-flex align-items-center" onClick={onClose}>
-                    <img src="/assets/imgs/template/logo/aice-logo.png" alt="Aice Xpert" width={186} height={40} className="invert-0 brand-logo-shadow" style={{ width: "auto", height: "auto" }} />
+                    <img src="/assets/imgs/template/logo/aice-logo_2.png" alt="Aice Xpert" width={186} height={40} className="invert-0 brand-logo-swap" style={{ width: "auto", height: "auto" }} />
                   </Link>
                 </div>
                 <button type="button" className="at-search-close" onClick={onClose} aria-label="Close search">

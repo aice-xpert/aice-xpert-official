@@ -3,11 +3,11 @@ import SwiperDynamic from "@/shared/components/SwiperDynamic";
 // Home 7 Section 3 - About Me Slider
 
 const SLIDES = [
-    { src: "/assets/imgs/pages/img-48.webp", alt: "AICE XPERT" },
-    { src: "/assets/imgs/pages/img-45.webp", alt: "AICE XPERT" },
-    { src: "/assets/imgs/pages/img-46.webp", alt: "AICE XPERT" },
-    { src: "/assets/imgs/pages/img-47.webp", alt: "AICE XPERT" },
-    { src: "/assets/imgs/pages/img-49.webp", alt: "AICE XPERT" },
+    { src: "/assets/imgs/pages/home-7/slide-team-office.jpg", alt: "Development team working together in a modern office" },
+    { src: "/assets/imgs/pages/home-7/slide-pair-coding.jpg", alt: "Two developers pair programming at their desks" },
+    { src: "/assets/imgs/pages/home-7/slide-team-collab.jpg", alt: "Cross-functional team collaborating around a table" },
+    { src: "/assets/imgs/pages/home-7/slide-team-planning.jpg", alt: "Team reviewing a project plan on a laptop" },
+    { src: "/assets/imgs/pages/home-7/slide-code-closeup.jpg", alt: "Close-up of colorful source code on a screen" },
 ];
 
 export default function Section3() {

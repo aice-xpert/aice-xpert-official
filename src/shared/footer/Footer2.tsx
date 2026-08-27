@@ -46,7 +46,7 @@ const Footer2 = forwardRef<HTMLElement, Record<string, never>>(function Footer2(
               <div className="d-flex flex-wrap align-items-start gap-5">
                 <div className="at-header-logo">
                   <Link to="/" className="text-decoration-none d-inline-flex align-items-center">
-                    <img src="/assets/imgs/template/logo/aice-logo-white.png" alt="Aice Xpert" width={186} height={40} className="invert-0 brand-logo-shadow" style={{ width: "auto", height: "auto" }} />
+                    <img src="/assets/imgs/template/logo/aice-logo-white.png" alt="Aice Xpert" width={186} height={40} className="invert-0" style={{ width: "auto", height: "auto" }} />
                   </Link>
                 </div>
                 <div className="d-flex flex-column gap-3">

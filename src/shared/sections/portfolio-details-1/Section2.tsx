@@ -23,18 +23,21 @@ type RelatedCard = {
     title: string;
     description: string;
     projectName: string;
+    /** Overrides DETAIL_LINK for this card when set. */
+    link?: string;
     /** When true, content has mt-15; when false, thumb has mb-15 */
     contentMt15: boolean;
 };
 
 const RELATED_PROJECTS: RelatedCard[] = [
     {
-        img: "/assets/imgs/pages/img-184.webp",
-        alt: "Noirform",
+        img: "/assets/imgs/pages/portfolio/dtfm-listing.jpg",
+        alt: "Do Task For Me",
         tag: "Web Development",
-        title: "Enterprise web platform & API integration",
+        title: "Full-stack task management & assignment platform",
         description: "We deliver reliable, scalable technology solutions tailored to your business needs",
-        projectName: "Noirform",
+        projectName: "Do Task For Me",
+        link: "/portfolio/do-task-for-me",
         contentMt15: true,
     },
     {
@@ -57,11 +60,12 @@ const RELATED_PROJECTS: RelatedCard[] = [
     },
 ];
 
-function RelatedCardItem({ img, alt, tag, title, description, projectName, contentMt15 }: RelatedCard) {
+function RelatedCardItem({ img, alt, tag, title, description, projectName, link, contentMt15 }: RelatedCard) {
+    const to = link ?? DETAIL_LINK;
     return (
         <div className="alt-portfolio-item at-hover-item mb-30">
             <Link
-                to={DETAIL_LINK}
+                to={to}
                 className={`alt-portfolio-thumb p-relative fix d-block ${contentMt15 ? "" : "mb-15"}`.trim()}
             >
                 <span className="w-100 d-block scale-img-from-to" data-value-1="1.5" data-value-2="1">
@@ -84,7 +88,7 @@ function RelatedCardItem({ img, alt, tag, title, description, projectName, conte
             </Link>
             <div className={`alt-portfolio-content d-flex justify-content-between align-items-center ${contentMt15 ? "mt-15" : ""}`.trim()}>
                 <h5 className="alt-portfolio-title mb-0">
-                    <Link to={DETAIL_LINK} className="common-underline">
+                    <Link to={to} className="common-underline">
                         {projectName}
                     </Link>
                 </h5>

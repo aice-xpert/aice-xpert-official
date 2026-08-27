@@ -77,9 +77,9 @@ export default function Preloader() {
     <div className={`app-preloader${leaving ? " app-preloader--leaving" : ""}`} role="status" aria-live="polite" aria-label="Loading AICE XPERT">
       <div className="app-preloader__inner">
         <img
-          src="/assets/imgs/template/logo/aice-logo.png"
+          src="/assets/imgs/template/logo/aice-logo_2.png"
           alt="AICE XPERT"
-          className="app-preloader__logo brand-logo-shadow"
+          className="app-preloader__logo brand-logo-swap"
           width={220}
           height={47}
         />

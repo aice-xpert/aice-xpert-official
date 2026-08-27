@@ -126,7 +126,7 @@ export default function SideBar({ open, hamburgerOpen, onClose }: SideBarProps) 
           <div className="at-offcanvas-top d-flex align-items-center justify-content-between">
             <div className="at-offcanvas-logo">
               <Link to="/" className="text-decoration-none d-inline-flex align-items-center">
-                <img src="/assets/imgs/template/logo/aice-logo.png" alt="Aice Xpert" width={186} height={40} className="invert-0 brand-logo-shadow" style={{ width: "auto", height: "auto" }} />
+                <img src="/assets/imgs/template/logo/aice-logo_2.png" alt="Aice Xpert" width={186} height={40} className="invert-0 brand-logo-swap" style={{ width: "auto", height: "auto" }} />
               </Link>
             </div>
             <div className="at-offcanvas-close-btn">
@@ -194,11 +194,11 @@ export default function SideBar({ open, hamburgerOpen, onClose }: SideBarProps) 
             <div className="at-header-logo d-flex justify-content-between align-items-center mb-50">
               <Link to="/" className="text-decoration-none d-inline-flex align-items-center">
                 <img
-                  src="/assets/imgs/template/logo/aice-logo.png"
+                  src="/assets/imgs/template/logo/aice-logo_2.png"
                   alt="Aice Xpert"
                   width={186}
                   height={40}
-                  className="invert-0 brand-logo-shadow"
+                  className="invert-0 brand-logo-swap"
                   style={{ width: "auto", height: "auto" }}
                 />
               </Link>
