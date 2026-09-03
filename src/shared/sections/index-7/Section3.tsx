@@ -12,7 +12,7 @@ const SLIDES = [
 
 export default function Section3() {
     return (
-        <div className="home-2-section-8 py-4">
+        <div className="home-2-section-8 py-4" style={{display: 'none'}}>
             <SwiperDynamic
                 className="swiper about-me-slider-active at-item-anime-area"
                 slidesPerView={2}

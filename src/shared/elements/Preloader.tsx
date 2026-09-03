@@ -79,7 +79,7 @@ export default function Preloader() {
         <img
           src="/assets/imgs/template/logo/aice-logo_2.png"
           alt="AICE XPERT"
-          className="app-preloader__logo brand-logo-swap"
+          className="app-preloader__logo"
           width={220}
           height={47}
         />

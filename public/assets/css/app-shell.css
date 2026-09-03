@@ -26,10 +26,6 @@
     visibility: hidden;
 }
 
-[data-bs-theme="dark"] .app-preloader {
-    background: var(--at-neutral-950, #0f0f0f);
-}
-
 .app-preloader__inner {
     display: flex;
     flex-direction: column;
@@ -40,7 +36,15 @@
 .app-preloader__logo {
     width: 200px;
     height: auto;
+    /* Recolor from the source PNG so the mark is always a crisp, fully-opaque solid —
+       black on the light splash, white on the dark one — instead of depending on a
+       separate white asset that renders washed-out. */
+    filter: brightness(0);
     animation: appPreloaderPulse 1.4s ease-in-out infinite;
+}
+
+[data-bs-theme="dark"] .app-preloader__logo {
+    filter: brightness(0) invert(1);
 }
 
 @media (max-width: 574.98px) {
