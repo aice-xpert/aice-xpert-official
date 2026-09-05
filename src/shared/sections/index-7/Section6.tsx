@@ -75,7 +75,7 @@ export default function Section6() {
     }, []);
 
     return (
-        <div className="sec-6-home-7 p-relative bg-neutral-0">
+        <div className="sec-6-home-7 p-relative bg-neutral-0" style={{display: 'none'}}>
             <div className="container-2200 px-lg-5 px-3">
                 {/* Header row: eyebrow + big title + description */}
                 <div className="sec-6-home-7__header row g-0 pt-100 pb-50">
